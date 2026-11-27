@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenses &amp; data credits | VERA</title>
+<meta name="description" content="Open data, open-source software and services used by VERA, with their licenses and credits.">
+<meta name="theme-color" content="#070c17">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#070c17;--panel:#0f1a2c;--line:#1e324f;--text:#e2e8f0;--muted:#9fb0c6;--accent:#00e5ff;--accent2:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding:28px 0 8px}
+header a.back{text-decoration:none;font-weight:700}
+h1{color:#fff;font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:18px 0 10px}
+h2{color:#fff;font-size:1.35rem;margin:44px 0 6px}
+h3{color:var(--accent);font-size:1.08rem;margin:0 0 4px}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:1.02rem}
+.entry{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.entry .lic{font-weight:700;color:#fff}
+.entry .links{font-size:.88rem;word-break:break-word}
+.entry .links a{display:inline-block;margin-right:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;color:var(--muted);font-size:.82rem;text-align:center}
+footer p{max-width:760px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to VERA</a>
+    <h1>Licenses &amp; data credits</h1>
+    <p class="lead">VERA is built on open data and open-source software made by other people. Thank you to everyone who maintains them. This page lists what VERA uses, what it is used for, and under which license. The same list is in the app, under Licenses &amp; data credits in the side menu.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h2>Open data</h2>
+
+<div class="entry">
+  <h3>OBDex</h3>
+  <p>OBD-II trouble code titles and explanations (bundled offline database).</p>
+  <p class="lic">License: CC0 1.0 (public domain dedication)</p>
+  <p class="note">The data is provided as is, without warranty. Trouble codes describe symptoms, not definitive faults.</p>
+  <p class="links"><a href="https://github.com/foerbsnavi/obdex">github.com/foerbsnavi/obdex</a> <a href="https://creativecommons.org/publicdomain/zero/1.0/">License text</a></p>
+</div>
+
+<div class="entry">
+  <h3>OBDb</h3>
+  <p>Vehicle-specific signal definitions, downloaded when you connect a vehicle and decoded on your device.</p>
+  <p class="lic">License: mostly CC BY-SA 4.0 (some files may use other liberal licenses)</p>
+  <p class="note">Signal sets are by the OBDb contributors. VERA reads and converts them for display in the app. Any adapted copies of this data stay under the license of the original files (mostly CC BY-SA 4.0). Vehicle data: OBDb community database (CC BY-SA 4.0).</p>
+  <p class="links"><a href="https://github.com/OBDb">github.com/OBDb</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">License text (CC BY-SA 4.0)</a></p>
+</div>
+
+<div class="entry">
+  <h3>opendbc (comma.ai)</h3>
+  <p>High-speed CAN signal definitions (steering angle, wheel speeds, brake pressure and others).</p>
+  <p class="lic">License: MIT License</p>
+  <p class="links"><a href="https://github.com/commaai/opendbc">github.com/commaai/opendbc</a> <a href="https://github.com/commaai/opendbc/blob/master/LICENSE">License file</a></p>
+<pre>MIT license
+Copyright (c) 2020, Comma.ai, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+</div>
+
+<div class="entry">
+  <h3>NHTSA vPIC</h3>
+  <p>Decoding the vehicle identification number (VIN) into make, model and year.</p>
+  <p class="lic">License: US government data (public domain)</p>
+  <p class="links"><a href="https://vpic.nhtsa.dot.gov/api/">vpic.nhtsa.dot.gov/api</a></p>
+</div>
+
+<h2>Open-source software</h2>
+<p class="note">These libraries are built into the VERA app. Each license requires that its notice stays available, and the full license text is at the link shown.</p>
+
+<div class="entry">
+  <h3>Android Jetpack, Kotlin and Compose</h3>
+  <p>The app framework and user interface (AndroidX core, lifecycle, activity, Compose and Material 3, and Kotlin serialization).</p>
+  <p class="lic">License: Apache License 2.0</p>
+  <p class="links"><a href="https://developer.android.com/jetpack">developer.android.com/jetpack</a> <a href="https://www.apache.org/licenses/LICENSE-2.0">License text</a></p>
+</div>
+
+<div class="entry">
+  <h3>Gson</h3>
+  <p>Reading and writing the app's JSON files.</p>
+  <p class="lic">License: Apache License 2.0</p>
+  <p class="links"><a href="https://github.com/google/gson">github.com/google/gson</a> <a href="https://www.apache.org/licenses/LICENSE-2.0">License text</a></p>
+</div>
+
+<div class="entry">
+  <h3>OkHttp</h3>
+  <p>Network requests.</p>
+  <p class="lic">License: Apache License 2.0</p>
+  <p class="links"><a href="https://github.com/square/okhttp">github.com/square/okhttp</a> <a href="https://www.apache.org/licenses/LICENSE-2.0">License text</a></p>
+</div>
+
+<div class="entry">
+  <h3>usb-serial-for-android</h3>
+  <p>Talking to USB OBD2 adapters.</p>
+  <p class="lic">License: MIT License</p>
+  <p class="links"><a href="https://github.com/mik3y/usb-serial-for-android">github.com/mik3y/usb-serial-for-android</a> <a href="https://opensource.org/license/mit">License text (MIT)</a></p>
+</div>
+
+<h2>Google services</h2>
+
+<div class="entry">
+  <h3>Google Play services (location and sign-in)</h3>
+  <p>Device location, and Google sign-in for optional Drive backup.</p>
+  <p class="lic">Used under the Google Play services and Android terms</p>
+  <p class="links"><a href="https://developers.google.com/android/guides/overview">developers.google.com/android</a></p>
+</div>
+
+<div class="entry">
+  <h3>Gemini API</h3>
+  <p>The voice and chat assistant is powered by Google's Gemini models. This is a service, not open-source software.</p>
+  <p class="lic">Used under Google's Gemini API terms</p>
+  <p class="links"><a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a></p>
+</div>
+
+<h2>Standards and notices</h2>
+<p class="note">Trouble code numbering follows the industry standards SAE J2012 and ISO 15031-6. VERA's explanations are guidance only and are not a substitute for a professional inspection.</p>
+<p class="note">VERA is an independent project and is not affiliated with any vehicle manufacturer. Vehicle makes and model names are used only to say which vehicles the data applies to, and belong to their owners.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">&larr; Back to VERA</a></p>
+    <p>© VERA</p>
+  </div>
+</footer>
+</body>
+</html>
