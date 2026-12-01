@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | ERENobd</title>
+<meta name="description" content="What ERENobd collects, where it goes, and the choices you have.">
+<meta name="theme-color" content="#070c17">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#070c17;--panel:#0f1a2c;--line:#1e324f;--text:#e2e8f0;--muted:#9fb0c6;--accent:#00e5ff;--accent2:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding:28px 0 8px}
+header a.back{text-decoration:none;font-weight:700}
+h1{color:#fff;font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:18px 0 10px}
+h2{color:#fff;font-size:1.35rem;margin:44px 0 6px}
+h3{color:var(--accent);font-size:1.08rem;margin:26px 0 4px}
+p,li{margin:8px 0}
+ul{padding-left:22px}
+.lead{color:var(--muted);font-size:1.02rem}
+.note{color:var(--muted);font-size:.9rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:#fff}
+.scroll{overflow-x:auto}
+.obd{font-weight:300;font-size:.82em}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;color:var(--muted);font-size:.82rem;text-align:center}
+footer p{max-width:760px;margin:0 auto 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="./">&larr; Back to EREN<span class="obd">OBD</span></a>
+    <h1>Privacy policy</h1>
+    <p class="lead">Effective December 1, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="box">
+  <p><strong>Who we are:</strong> Kenan J. Pekoz, doing business as Paradise Ridge (&ldquo;we&rdquo;), the maker of EREN<span class="obd">OBD</span> and its assistant, Eren. <strong>Contact:</strong> <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a>. We take questions and requests by email.</p>
+</div>
+
+<h2>The short version</h2>
+<ul>
+  <li>EREN<span class="obd">OBD</span> reads data from your vehicle through an OBD2 adapter and uses an AI assistant, Eren, to explain it.</li>
+  <li>Most data stays on your phone. Some features send data to other companies, such as Google. They are listed below.</li>
+  <li>We do not sell your data and we show no ads. The app has no advertising, analytics or crash-reporting tools.</li>
+  <li>Sharing diagnostic data with the developer is <strong>off</strong> unless you tick the optional box when you first agree to the Terms of Use. You can change it any time in the side menu (&ldquo;Share anonymized data with dev&rdquo;). It never includes your VIN.</li>
+  <li>Signing in with Google is optional.</li>
+</ul>
+
+<h2>1. What the app collects and where it goes</h2>
+
+<h3>1.1 On your phone only</h3>
+<p>These stay on your device unless a feature in section 1.2 sends them:</p>
+<ul>
+  <li>Readings and fault codes from your vehicle, trip and drive logs, recorded adapter sessions, and your saved chats with Eren.</li>
+  <li>Your maintenance logbook entries, service records and photos you attach.</li>
+  <li>Your vehicle details, including the VIN, and your settings.</li>
+  <li>Your record of agreeing to the Terms of Use (version, time and app build).</li>
+</ul>
+
+<h3>1.2 What leaves your phone</h3>
+<div class="scroll">
+<table>
+  <tr><th>Feature</th><th>What is sent</th><th>To whom</th><th>Why</th></tr>
+  <tr><td><strong>Eren, the assistant</strong></td><td>Your voice (while voice mode is on), your typed messages, your vehicle's readings and fault codes, vehicle details, and context such as your current street name or address when it is relevant to your question</td><td>Google (Gemini API)</td><td>To produce Eren's answers</td></tr>
+  <tr><td><strong>Google sign-in</strong> (optional)</td><td>Your Google account email and name; files the app creates in your own Google Drive and Sheets</td><td>Google</td><td>To back up your logbook and drive records to your own Drive and Sheets</td></tr>
+  <tr><td><strong>VIN decoding</strong></td><td>Your vehicle's VIN</td><td>U.S. NHTSA vPIC service (vpic.nhtsa.dot.gov)</td><td>To look up make, model and year</td></tr>
+  <tr><td><strong>Vehicle signal definitions</strong></td><td>Requests that name your vehicle's make, model and year, and your IP address</td><td>GitHub (the OBDb project)</td><td>To download the readings your vehicle supports</td></tr>
+  <tr><td><strong>Sharing with the developer</strong> (optional, off unless you choose it)</td><td>A diagnostic log of messages between the adapter and your vehicle, a vehicle profile, the vehicle make, model and year, a platform code (the first 8 characters of the VIN and the model-year character, with no plant or serial digits), your phone model, Android version and the app version. <strong>Never your full VIN, name or email.</strong></td><td>The developer, stored in Google Firebase Storage</td><td>To fix bugs and improve support for more vehicles</td></tr>
+  <tr><td><strong>Remote on/off check</strong> (test builds)</td><td>A request for a small settings file; the host can see your IP address and the app version</td><td>The host of that file</td><td>So the developer can switch off test builds</td></tr>
+</table>
+</div>
+
+<p><strong>Eren and your voice.</strong> Voice mode streams your microphone audio to Google while it is on. When it is asleep and listening only for &ldquo;Hey Eren&rdquo;, the phrase is spotted by Android's speech recognizer. No audio is sent to Gemini until you wake it.</p>
+<p><strong>Location.</strong> If you allow location, the app uses it to show your road, speed and elevation and to record where your drives happened. A street name or address may be passed to Eren when that helps answer a question. You can refuse the permission, and most features still work.</p>
+<p><strong>No VIN is shared.</strong> Before anything is sent to the developer, the app removes the adapter's replies to VIN requests from the log and cuts any VIN it finds to the platform code (for example <code>JTDKN3DU*C*******</code>). The platform code says which kind of vehicle it is, not which one. The log is otherwise a technical record of adapter messages, such as engine readings and module identifiers.</p>
+<p><strong>Google's use of your data.</strong> Eren runs on Google's Gemini API. During the beta, requests may go through the developer's shared Gemini key, or through a personal key you enter in the app. Google's terms for the API say how it handles content you send, and that can differ between unpaid and paid usage, including whether content may be used to improve Google's products and whether people may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Do not tell Eren anything you would not want Google to receive.</p>
+
+<h3>1.3 What we do not do</h3>
+<ul>
+  <li>We do not sell or rent your personal data.</li>
+  <li>We do not show ads or build advertising profiles.</li>
+  <li>We do not use analytics or crash-reporting tools in the app.</li>
+  <li>The Google permission we ask for (<code>drive.file</code>) lets the app see only the files it creates in your Drive. It cannot see your other files or photos.</li>
+</ul>
+
+<h2>2. Permissions the app asks for</h2>
+<div class="scroll">
+<table>
+  <tr><th>Permission</th><th>Why</th></tr>
+  <tr><td>Bluetooth and nearby devices</td><td>To connect to your OBD2 adapter</td></tr>
+  <tr><td>Location</td><td>Road, speed, elevation and drive records</td></tr>
+  <tr><td>Microphone</td><td>Voice conversations with Eren</td></tr>
+  <tr><td>Notifications</td><td>Important alerts, such as fault codes and warnings</td></tr>
+  <tr><td>Foreground services</td><td>To keep the adapter connection and voice running while the app is in the background</td></tr>
+  <tr><td>Internet and network state</td><td>Eren, VIN lookup, signal definitions and Google sync</td></tr>
+</table>
+</div>
+<p>You can change these in your phone's settings at any time.</p>
+
+<h2>3. How long data is kept</h2>
+<ul>
+  <li><strong>On your phone:</strong> until you delete it or uninstall the app. The app removes old drive logs automatically. It keeps the 5 most recent drives per vehicle in full detail and keeps incident files for 60 days.</li>
+  <li><strong>In your Google Drive and Sheets:</strong> until you delete the files yourself.</li>
+  <li><strong>With Google (Gemini):</strong> under Google's own terms.</li>
+  <li><strong>Shared with the developer:</strong> up to 12 months, then deleted.</li>
+</ul>
+
+<h2>4. Your choices</h2>
+<ul>
+  <li><strong>Developer sharing:</strong> it is off unless you ticked the box when you agreed to the Terms of Use. Change it any time with &ldquo;Share anonymized data with dev&rdquo; in the side menu.</li>
+  <li><strong>Sign out of Google:</strong> tap your email in the side menu. You can also remove the app's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  <li><strong>Delete your data:</strong> uninstall the app, or clear its storage in your phone settings. To have data you shared with the developer deleted, email <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a> and include your phone model and the approximate date, since we cannot identify you by name.</li>
+  <li><strong>Turn off voice:</strong> do not grant the microphone permission, or turn voice mode off.</li>
+  <li><strong>Withdraw your agreement:</strong> stop using the app and uninstall it.</li>
+</ul>
+
+<h2>5. Where data is processed</h2>
+<p>EREN<span class="obd">OBD</span> is offered to people in the United States only. Google and GitHub process data in the United States and other countries.</p>
+
+<h2>6. Children</h2>
+<p>EREN<span class="obd">OBD</span> is for people aged 18 and older. It is not meant for anyone under 18, and we do not knowingly collect data from them. If you think a child has used the app, email us and we will delete what we can.</p>
+
+<h2>7. Security</h2>
+<p>Data sent over the internet uses encrypted connections. Data on your phone is protected by your phone's own security, such as its lock screen and storage encryption. No system is perfectly secure, so please keep your phone locked.</p>
+
+<h2>8. Your rights</h2>
+<p>Depending on the state you live in, you may have the right to ask what we hold about you, to correct or delete it, or to object to certain uses. We will treat a request from any user the same way. Email <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a>. We do not sell your personal data.</p>
+
+<h2>9. Changes</h2>
+<p>When this policy changes in a way that matters, we will update the date at the top and tell you in the app. If we start collecting new kinds of data, we will ask for your agreement first.</p>
+
+<h2>10. Contact</h2>
+<p>Kenan J. Pekoz, doing business as Paradise Ridge. Email: <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a></p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="./">&larr; Back to EREN<span class="obd">OBD</span></a> &middot; <a href="licenses.html">Licenses &amp; data credits</a></p>
+    <p>&copy; EREN<span class="obd">OBD</span></p>
+  </div>
+</footer>
+</body>
+</html>
