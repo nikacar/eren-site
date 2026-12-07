@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner's manual | ERENobd</title>
+<meta name="description" content="How to use every ERENobd feature, in plain English.">
+<meta name="theme-color" content="#070c17">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+:root{--bg:#070c17;--panel:#0f1a2c;--line:#1e324f;--text:#e2e8f0;--muted:#9fb0c6;--accent:#00e5ff;--accent2:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding:28px 0 8px}
+header a.back{text-decoration:none;font-weight:700}
+h1{color:#fff;font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:18px 0 10px}
+h2{color:#fff;font-size:1.35rem;margin:44px 0 6px}
+h3{color:var(--accent);font-size:1.08rem;margin:26px 0 4px}
+p,li{margin:8px 0}
+ul{padding-left:22px}
+.lead{color:var(--muted);font-size:1.02rem}
+.note{color:var(--muted);font-size:.9rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:#fff}
+.scroll{overflow-x:auto}
+.obd{font-weight:300;font-size:.82em}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0;color:var(--muted);font-size:.82rem;text-align:center}
+footer p{max-width:760px;margin:0 auto 6px}
+
+h2{scroll-margin-top:16px;margin-top:44px;border-top:1px solid var(--line);padding-top:26px}
+h3{color:var(--accent2);margin:22px 0 6px;font-size:1.05rem}
+nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin:22px 0}
+nav.toc ol{margin:8px 0 0;columns:2;column-gap:32px}
+li{margin:5px 0}
+q{color:var(--text);font-style:italic}
+@media (max-width:620px){nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">&larr; Back to home</a></p>
+<h1>EREN<small>OBD</small> owner's manual</h1>
+<p>Everything the app does, in plain English. It's a beta, so screens may change.</p>
+<nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">The Dashboard</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
+<h2 id="start">Getting started</h2>
+<p>You need an Android phone and an OBD2 adapter. A wired USB adapter (we recommend the vLinker FS, with a USB-A to phone adapter) works best. Bluetooth and Wi-Fi adapters work too.</p>
+<ol><li>On your phone, <a href="https://appdistribution.firebase.google.com/i/428cbbb76fa2011f">join the beta</a> and install the app.</li>
+<li>Read and accept the terms of use.</li>
+<li>Tap <b>Set up</b> to add your free Google key (needed only for voice and chat). <a href="index.html#install">Step-by-step instructions.</a></li></ol>
+<h2 id="connect">Connecting to your car</h2>
+<ol><li>Plug the adapter into the OBD2 port, usually under the dash left of the steering wheel.</li>
+<li>Turn the ignition on, or start the engine.</li>
+<li>Pick your adapter in the list and tap <b>Connect</b>. Pair a Bluetooth adapter in Android's settings first.</li></ol>
+<p>When a car you haven't saved is detected, you're asked whether to create a logbook for it.</p>
+<h2 id="codes">Trouble codes</h2>
+<p>Open <b>Diagnostic Trouble Codes</b> and tap <b>Scan</b>. Tap a code for what it means. Or just ask Eren to scan and explain.</p>
+<p>The app only <b>reads</b> from your car. It cannot clear codes or change anything.</p>
+<h2 id="live">Live data, charts and recording</h2>
+<ul><li><b>Live Data</b> shows readings as tiles. Use the sliders button to choose which ones you see.</li>
+<li>Tap <b>REC</b> to record a drive, then view it as a graph.</li>
+<li>Ask for charts: <q>Plot RPM and throttle together.</q></li>
+<li>Faded or unverified readings haven't been confirmed for your car. Treat them as a hint, not a fact.</li></ul>
+<h2 id="mode06">Mode 06 monitors</h2>
+<p>These are your car's own self-test results. Open <b>Mode 06 Monitors</b> and tap <b>Scan Mode 06</b>. A result near its limit can warn you before a code appears. A test with no usable answer shows as unknown, not as passed.</p>
+<h2 id="talk">Talking to Eren</h2>
+<ul><li>Tap <b>Voice</b> and talk normally. After a quiet spell she waits in standby: say <q>Hey Eren</q> to wake her.</li>
+<li>Or type in the chat box.</li>
+<li>Use the <b>+</b> button to show her a photo, such as a spark plug, a leak or a receipt.</li>
+<li>Say <q>stop listening</q> to switch voice off.</li></ul>
+<h3>Things to try</h3>
+<ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li></ul>
+<h2 id="watch">Watching and alerts</h2>
+<ul><li><q>Tell me my coolant temperature every 30 seconds.</q></li>
+<li><q>Warn me if coolant goes over 220.</q></li>
+<li><q>Cancel the alerts.</q></li></ul>
+<p>Alerts are spoken when voice is available, and otherwise arrive as a phone notification. They are an aid, not a substitute for watching your gauges.</p>
+<h2 id="blackbox">Black box recording</h2>
+<p>Felt a clunk or a stumble? Say <q>Did you feel that?</q> or <q>Save that.</q> Eren saves the last five minutes of readings to your phone's Downloads folder, as evidence for you or your mechanic.</p>
+<h2 id="dash">The Dashboard</h2>
+<p>When connected, tap the green <b>Dashboard</b> button at the top for large, easy-to-read gauges and a talk button. Tap <b>EDIT</b> to choose the readings and style, and <b>Details</b> to go back. Set it up before you drive.</p>
+<h2 id="logbook">Car logbook</h2>
+<ul><li>Open the side menu and tap <b>Car Logbook</b>. Each car has its own history.</li>
+<li>Say <q>I just changed the oil</q>, or tap to log a service with cost, parts and photos.</li>
+<li><b>Import service history</b> from a PDF or a photo.</li>
+<li>See what's coming due. Tap a service for what's involved and a search for how-to videos on YouTube.</li>
+<li>Sign in with Google to keep a copy in your own Google Sheet.</li></ul>
+<h2 id="menu">The side menu</h2>
+<ul><li><b>Saved sessions:</b> past drives and chats. Share one as a PDF, or export it to give to Gemini or another AI.</li>
+<li><b>Voice</b> and <b>Units</b> (°F and mph, or °C and km/h).</li>
+<li><b>Your key:</b> add, change or remove your Google key.</li>
+<li><b>Share anonymized data with dev:</b> off unless you turn it on.</li>
+<li><b>Send Developer Feedback:</b> tell us what works and what doesn't.</li></ul>
+<h2 id="safety">Safety and privacy</h2>
+<ul><li>Don't use your phone by hand while driving. Mount it and use voice.</li>
+<li>EREN<small>OBD</small> reads your car's computers. It can't see brakes, tires or steering, and it can't tell you a car is safe. For anything safety-related, see a qualified mechanic.</li>
+<li>Your VIN is never uploaded to the developer.</li>
+<li>Read the <a href="privacy.html">privacy policy</a>.</li></ul>
+<h2 id="help">If something isn't working</h2>
+<ul><li><b>Won't connect:</b> check the ignition is on, unplug and replug the adapter, and make sure no other scan app is using it.</li>
+<li><b>Readings show "--":</b> not read yet, or your car doesn't provide that one.</li>
+<li><b>Eren won't talk:</b> check your internet connection and your key in the side menu.</li>
+<li><b>Daily limit reached:</b> the free allowance resets the next day. Everything else keeps working.</li></ul>
+
+<p style="margin:48px 0"><a href="index.html">&larr; Back to home</a></p>
+</div>
+</body>
+</html>
