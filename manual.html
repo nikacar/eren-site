@@ -38,13 +38,24 @@ nav.toc ol{margin:8px 0 0;columns:2;column-gap:32px}
 li{margin:5px 0}
 q{color:var(--text);font-style:italic}
 @media (max-width:620px){nav.toc ol{columns:1}}
+figure{margin:18px auto;text-align:center}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
+figure a:hover img{transform:translateY(-3px);border-color:var(--accent)}
+figcaption{color:var(--muted);font-size:.86rem;margin-top:8px}
+figure.ui{max-width:520px}
+figure.tall{max-width:290px}
+.pair{display:flex;gap:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.pair figure{flex:1 1 240px;margin:12px 0}
+@supports (animation-timeline:view()){figure{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){figure,figure img{animation:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <p><a href="index.html">&larr; Back to home</a></p>
 <h1>EREN<small>OBD</small> owner's manual</h1>
-<p>Everything the app does, in plain English. It's a beta, so screens may change.</p>
+<p>Everything the app does, in plain English. It's a beta, so screens may change. Tap any picture to see it larger.</p>
 <nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">The Dashboard</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
 <h2 id="start">Getting started</h2>
 <p>You need an Android phone and an OBD2 adapter. A wired USB adapter (we recommend the vLinker FS, with a USB-A to phone adapter) works best. Bluetooth and Wi-Fi adapters work too.</p>
@@ -55,24 +66,31 @@ q{color:var(--text);font-style:italic}
 <ol><li>Plug the adapter into the OBD2 port, usually under the dash left of the steering wheel.</li>
 <li>Turn the ignition on, or start the engine.</li>
 <li>Pick your adapter in the list and tap <b>Connect</b>. Pair a Bluetooth adapter in Android's settings first.</li></ol>
+<figure class="ui"><a href="assets/manual/connect.jpg"><img src="assets/manual/connect.jpg" width="700" height="115" alt="Adapter list set to Wi-Fi OBD2, next to the Connect button" loading="lazy"></a><figcaption>Pick the adapter, then tap Connect.</figcaption></figure>
 <p>When a car you haven't saved is detected, you're asked whether to create a logbook for it.</p>
 <h2 id="codes">Trouble codes</h2>
 <p>Open <b>Diagnostic Trouble Codes</b> and tap <b>Scan</b>. Tap a code for what it means. Or just ask Eren to scan and explain.</p>
 <p>The app only <b>reads</b> from your car. It cannot clear codes or change anything.</p>
+<div class="pair"><figure class=""><a href="assets/manual/codes.jpg"><img src="assets/manual/codes.jpg" width="700" height="207" alt="Trouble code section showing three faults and the Scan button" loading="lazy"></a><figcaption>Scan, then tap a code.</figcaption></figure><figure class="tall"><a href="assets/manual/code-detail.jpg"><img src="assets/manual/code-detail.jpg" width="420" height="866" alt="Explanation of code P0305, a cylinder 5 misfire" loading="lazy"></a><figcaption>What a code means.</figcaption></figure></div>
 <h2 id="live">Live data, charts and recording</h2>
 <ul><li><b>Live Data</b> shows readings as tiles. Use the sliders button to choose which ones you see.</li>
+<li>Tap a tile for its own page with a live graph. Press and hold a tile to select several, then tap <b>REC &amp; Graph</b> to plot them together.</li>
 <li>Tap <b>REC</b> to record a drive, then view it as a graph.</li>
 <li>Ask for charts: <q>Plot RPM and throttle together.</q></li>
 <li>Faded or unverified readings haven't been confirmed for your car. Treat them as a hint, not a fact.</li></ul>
+<figure class="ui"><a href="assets/manual/live-data.jpg"><img src="assets/manual/live-data.jpg" width="700" height="327" alt="Live Data tiles for RPM, coolant, load, speed, voltage, throttle and fuel trims" loading="lazy"></a><figcaption>Live Data tiles, with the sliders button and REC.</figcaption></figure>
+<div class="pair"><figure class=""><a href="assets/manual/select.jpg"><img src="assets/manual/select.jpg" width="700" height="327" alt="One reading selected, with the REC and Graph button" loading="lazy"></a><figcaption>Hold a tile to select it.</figcaption></figure><figure class="tall"><a href="assets/manual/trend.jpg"><img src="assets/manual/trend.jpg" width="520" height="698" alt="Short term fuel trim page with its value, normal range and graph" loading="lazy"></a><figcaption>Tap a tile for its detail page.</figcaption></figure></div>
 <h2 id="mode06">Mode 06 monitors</h2>
 <p>These are your car's own self-test results. Open <b>Mode 06 Monitors</b> and tap <b>Scan Mode 06</b>. A result near its limit can warn you before a code appears. A test with no usable answer shows as unknown, not as passed.</p>
+<figure class="ui"><a href="assets/manual/mode06.jpg"><img src="assets/manual/mode06.jpg" width="700" height="442" alt="Mode 06 results with misfire counts highlighted in red for cylinder 5" loading="lazy"></a><figcaption>Results outside their limits show in red.</figcaption></figure>
 <h2 id="talk">Talking to Eren</h2>
 <ul><li>Tap <b>Voice</b> and talk normally. After a quiet spell she waits in standby: say <q>Hey Eren</q> to wake her.</li>
 <li>Or type in the chat box.</li>
 <li>Use the <b>+</b> button to show her a photo, such as a spark plug, a leak or a receipt.</li>
 <li>Say <q>stop listening</q> to switch voice off.</li></ul>
+<figure class="ui"><a href="assets/manual/talk.jpg"><img src="assets/manual/talk.jpg" width="700" height="134" alt="Chat bar with the plus button, text box, send button and Voice button" loading="lazy"></a><figcaption>The chat bar: photo, typing and voice.</figcaption></figure>
 <h3>Things to try</h3>
-<ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li></ul>
+<ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li><li><q>Show the dashboard</q>, <q>open the log book</q> or <q>go to details</q>.</li></ul>
 <h2 id="orange">The orange screen</h2>
 <p><b>Orange means your phone's internet signal is weak</b> and Eren's voice link is struggling. Nothing is wrong with your car. Warnings stay red or amber so they still stand out.</p>
 <ul><li><b>Reconnecting:</b> she may say something like <q>Finding a better connection</q> and keeps trying.</li>
@@ -83,24 +101,31 @@ q{color:var(--text);font-style:italic}
 <ul><li><q>Tell me my coolant temperature every 30 seconds.</q></li>
 <li><q>Warn me if coolant goes over 220.</q></li>
 <li><q>Cancel the alerts.</q></li></ul>
+<p>You can set alerts on RPM, speed, coolant and transmission temperature, fuel trims, airflow (MAF), engine load, throttle, battery voltage and tire pressure. Some depend on what your car reports.</p>
 <p>Alerts are spoken when voice is available, and otherwise arrive as a phone notification. They are an aid, not a substitute for watching your gauges.</p>
 <h2 id="blackbox">Black box recording</h2>
 <p>Felt a clunk or a stumble? Say <q>Did you feel that?</q> or <q>Save that.</q> Eren saves the last five minutes of readings to your phone's Downloads folder, as evidence for you or your mechanic.</p>
 <h2 id="dash">The Dashboard</h2>
+<figure class="ui"><a href="assets/manual/tabs.jpg"><img src="assets/manual/tabs.jpg" width="700" height="69" alt="The Details, Dashboard and Log Book tabs" loading="lazy"></a><figcaption>The three tabs.</figcaption></figure>
 <p>The tabs at the top switch between <b>Details</b>, <b>Dashboard</b> and <b>Log Book</b>. The Dashboard (available once connected) shows one large gauge and four smaller dials. Tap a small one to make it large, or tap <b>EDIT</b> to choose the readings and style. A message appears only when something needs attention. Set it up before you drive.</p>
+<div class="pair"><figure class="tall"><a href="assets/manual/dashboard.jpg"><img src="assets/manual/dashboard.jpg" width="420" height="867" alt="Dashboard with a large speed dial and RPM, volts, coolant and load dials with red needles" loading="lazy"></a><figcaption>The Dashboard. Tap the microphone to talk.</figcaption></figure></div>
+<figure class="ui"><a href="assets/manual/alert.jpg"><img src="assets/manual/alert.jpg" width="700" height="87" alt="Amber banner reading Low Tire Pressure: Rear Right" loading="lazy"></a><figcaption>A message like this appears only when something needs attention.</figcaption></figure>
 <h2 id="logbook">Car logbook</h2>
 <ul><li>Tap the <b>Log Book</b> tab. Each car has its own history, and the red number shows how many services are due.</li>
-<li><b>No record yet</b> means the service has never been logged, not that it is overdue.</li>
+<li>A service with no record shows as <b>due</b> once your car has passed the mileage for it. <b>No record yet</b> appears only when the odometer reading isn't known.</li>
+<li>Services that are due by time show the date.</li>
 <li>Say <q>I just changed the oil</q>, or tap to log a service with cost, parts and photos.</li>
 <li><b>Import service history</b> from a PDF or a photo.</li>
 <li>See what's coming due. Tap a service for what's involved and a search for how-to videos on YouTube.</li>
 <li>Sign in with Google to keep a copy in your own Google Sheet.</li></ul>
+<div class="pair"><figure class="tall"><a href="assets/manual/logbook.jpg"><img src="assets/manual/logbook.jpg" width="420" height="869" alt="Car logbook with services listed as due, due soon and up to date" loading="lazy"></a><figcaption>What needs attention comes first.</figcaption></figure></div>
 <h2 id="menu">The side menu</h2>
 <ul><li><b>Saved sessions:</b> past drives and chats. Share one as a PDF, or export it to give to Gemini or another AI.</li>
 <li><b>Voice</b> and <b>Units</b> (°F and mph, or °C and km/h).</li>
 <li><b>Your key:</b> add, change or remove your Google key.</li>
 <li><b>Share anonymized data with dev:</b> off unless you turn it on.</li>
 <li><b>Send Developer Feedback:</b> tell us what works and what doesn't.</li></ul>
+<div class="pair"><figure class="tall"><a href="assets/manual/menu.jpg"><img src="assets/manual/menu.jpg" width="360" height="1064" alt="Side menu with saved sessions, account, voice, units and key settings" loading="lazy"></a><figcaption>Open it with the button at the top left.</figcaption></figure></div>
 <h2 id="safety">Safety and privacy</h2>
 <ul><li>Don't use your phone by hand while driving. Mount it and use voice.</li>
 <li>EREN<small>OBD</small> reads your car's computers. It can't see brakes, tires or steering, and it can't tell you a car is safe. For anything safety-related, see a qualified mechanic.</li>
