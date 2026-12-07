@@ -49,6 +49,10 @@ figure.tall{max-width:290px}
 @supports (animation-timeline:view()){figure{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){figure,figure img{animation:none;transition:none}}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+ol.steps>li>b:first-child::before{content:counter(s);display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--accent);color:#061320;text-align:center;margin-right:10px}
+ol.steps figure{max-width:300px;margin:12px auto 0}
 </style>
 </head>
 <body>
@@ -56,12 +60,26 @@ figure.tall{max-width:290px}
 <p><a href="index.html">&larr; Back to home</a></p>
 <h1>EREN<small>OBD</small> owner's manual</h1>
 <p>Everything the app does, in plain English. It's a beta, so screens may change. Tap any picture to see it larger.</p>
-<nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">The Dashboard</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
+<nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#key">Getting your free key</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">The Dashboard</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
 <h2 id="start">Getting started</h2>
 <p>You need an Android phone and an OBD2 adapter. A wired USB adapter (we recommend the vLinker FS, with a USB-A to phone adapter) works best. Bluetooth and Wi-Fi adapters work too.</p>
 <ol><li>On your phone, <a href="https://appdistribution.firebase.google.com/i/428cbbb76fa2011f">join the beta</a> and install the app.</li>
 <li>Read and accept the terms of use.</li>
-<li>Tap <b>Set up</b> to add your free Google key (needed only for voice and chat). <a href="index.html#install">Step-by-step instructions.</a></li></ol>
+<li>Tap <b>Set up</b> to add your free Google key (needed only for voice and chat). <a href="#key">Step-by-step with pictures.</a></li></ol>
+<h2 id="key">Getting your free key</h2>
+<p>Eren's voice and chat run on Google's Gemini AI, which needs a key: a long code that tells Google the questions are yours. It's free, no credit card, about a minute. You do this once. Gauges, trouble codes and the logbook work without it.</p>
+<figure class="tall"><a href="assets/manual/key.gif"><img src="assets/manual/key.gif" width="420" height="780" alt="Animation of the seven steps to get a key and paste it into the app" loading="lazy"></a><figcaption>The whole thing, start to finish.</figcaption></figure>
+<ol class="steps">
+<li><b>Tap Set up</b><br>It is the blue button near the top of the app.<figure><a href="assets/manual/key1.jpg"><img src="assets/manual/key1.jpg" width="360" height="173" alt="The Set up button on the Turn on AI voice and diagnostics card" loading="lazy"></a></figure></li>
+<li><b>Tap Get my free key</b><br>Your web browser opens Google's page.<figure><a href="assets/manual/key2.jpg"><img src="assets/manual/key2.jpg" width="360" height="602" alt="The setup window with Get my free key circled" loading="lazy"></a></figure></li>
+<li><b>Sign in with Google</b><br>Use your normal Google account.<figure><a href="assets/manual/key3.jpg"><img src="assets/manual/key3.jpg" width="360" height="429" alt="Drawing of a Sign in button" loading="lazy"></a></figure></li>
+<li><b>Tap Create API key</b><br>If Google asks you to accept terms or pick a project, accept the suggested choices.<figure><a href="assets/manual/key4.jpg"><img src="assets/manual/key4.jpg" width="360" height="429" alt="Drawing of a Create API key button" loading="lazy"></a></figure></li>
+<li><b>Copy the key</b><br>Tap the copy button next to the new key. Don't try to type it.<figure><a href="assets/manual/key5.jpg"><img src="assets/manual/key5.jpg" width="360" height="429" alt="Drawing of a Copy button" loading="lazy"></a></figure></li>
+<li><b>Go back to ERENobd and paste</b><br>Switch back to the app. Tap the paste icon at the right of the box.<figure><a href="assets/manual/key6.jpg"><img src="assets/manual/key6.jpg" width="360" height="602" alt="The key box filled with an example key" loading="lazy"></a></figure></li>
+<li><b>Tap Save and test</b><br>A green message means you are done.<figure><a href="assets/manual/key7.jpg"><img src="assets/manual/key7.jpg" width="360" height="602" alt="The Save and test button" loading="lazy"></a></figure></li>
+</ol>
+<figure class="ui"><a href="assets/manual/key-set.jpg"><img src="assets/manual/key-set.jpg" width="520" height="78" alt="Side menu line reading Your key is set" loading="lazy"></a><figcaption>Afterwards the side menu shows this. Tap the pencil to change the key.</figcaption></figure>
+<p class="note">Google's pages are drawn here rather than pictured, and Google may word or arrange them a little differently. <b>Didn't work?</b> Copy the key again and make sure nothing was cut off. Never share your key or post a picture of it.</p>
 <h2 id="connect">Connecting to your car</h2>
 <ol><li>Plug the adapter into the OBD2 port, usually under the dash left of the steering wheel.</li>
 <li>Turn the ignition on, or start the engine.</li>
@@ -89,6 +107,7 @@ figure.tall{max-width:290px}
 <li>Use the <b>+</b> button to show her a photo, such as a spark plug, a leak or a receipt.</li>
 <li>Say <q>stop listening</q> to switch voice off.</li></ul>
 <figure class="ui"><a href="assets/manual/talk.jpg"><img src="assets/manual/talk.jpg" width="700" height="134" alt="Chat bar with the plus button, text box, send button and Voice button" loading="lazy"></a><figcaption>The chat bar: photo, typing and voice.</figcaption></figure>
+<figure class="ui"><a href="assets/manual/eren-chat.gif"><img src="assets/manual/eren-chat.gif" width="420" height="647" alt="Animation of typing a question about a rough cold idle and reading Eren's answer" loading="lazy"></a><figcaption>A typed question and answer, with no car connected.</figcaption></figure>
 <h3>Things to try</h3>
 <ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li><li><q>Show the dashboard</q>, <q>open the log book</q> or <q>go to details</q>.</li></ul>
 <h2 id="orange">The orange screen</h2>
@@ -97,6 +116,7 @@ figure.tall{max-width:290px}
 <li><b>Low-signal mode:</b> if she can't reconnect after about 20 seconds, your phone takes over. You can still ask short questions, and the answers are read in the phone's own voice, so they sound different and may take longer.</li>
 <li><b>Back to normal:</b> when the signal improves, the screen returns to its usual colors and Eren's voice comes back.</li></ul>
 <p>Live data, trouble codes and recording come straight from your car, so they don't need a signal. On phones older than Android 13, only the voice indicator turns orange.</p>
+<figure class="tall"><a href="assets/manual/orange.jpg"><img src="assets/manual/orange.jpg" width="420" height="867" alt="Dashboard turned orange with the message Weak signal, reconnecting" loading="lazy"></a><figcaption>Weak signal: the car readings keep updating.</figcaption></figure>
 <h2 id="watch">Watching and alerts</h2>
 <ul><li><q>Tell me my coolant temperature every 30 seconds.</q></li>
 <li><q>Warn me if coolant goes over 220.</q></li>
@@ -107,8 +127,8 @@ figure.tall{max-width:290px}
 <p>Felt a clunk or a stumble? Say <q>Did you feel that?</q> or <q>Save that.</q> Eren saves the last five minutes of readings to your phone's Downloads folder, as evidence for you or your mechanic.</p>
 <h2 id="dash">The Dashboard</h2>
 <figure class="ui"><a href="assets/manual/tabs.jpg"><img src="assets/manual/tabs.jpg" width="700" height="69" alt="The Details, Dashboard and Log Book tabs" loading="lazy"></a><figcaption>The three tabs.</figcaption></figure>
-<p>The tabs at the top switch between <b>Details</b>, <b>Dashboard</b> and <b>Log Book</b>. The Dashboard (available once connected) shows one large gauge and four smaller dials. Tap a small one to make it large, or tap <b>EDIT</b> to choose the readings and style. A message appears only when something needs attention. Set it up before you drive.</p>
-<div class="pair"><figure class="tall"><a href="assets/manual/dashboard.jpg"><img src="assets/manual/dashboard.jpg" width="420" height="867" alt="Dashboard with a large speed dial and RPM, volts, coolant and load dials with red needles" loading="lazy"></a><figcaption>The Dashboard. Tap the microphone to talk.</figcaption></figure></div>
+<p>The tabs at the top switch between <b>Details</b>, <b>Dashboard</b> and <b>Log Book</b>. The Dashboard (available once connected) shows one large gauge and four smaller dials. Tap a small one to make it large, or tap <b>EDIT</b> to choose the readings and style. A message appears only when something needs attention. Set it up before you drive, and don't look at it while driving: it is for when you are parked, or for a passenger who is a fully licensed driver.</p>
+<div class="pair"><figure class="tall"><a href="assets/manual/dashboard.gif"><img src="assets/manual/dashboard.gif" width="320" height="660" alt="Animation of the Dashboard with speed, RPM and load dials moving" loading="lazy"></a><figcaption>The Dashboard on a demo drive. Tap the microphone to talk.</figcaption></figure></div>
 <figure class="ui"><a href="assets/manual/alert.jpg"><img src="assets/manual/alert.jpg" width="700" height="87" alt="Amber banner reading Low Tire Pressure: Rear Right" loading="lazy"></a><figcaption>A message like this appears only when something needs attention.</figcaption></figure>
 <h2 id="logbook">Car logbook</h2>
 <ul><li>Tap the <b>Log Book</b> tab. Each car has its own history, and the red number shows how many services are due.</li>
@@ -125,12 +145,20 @@ figure.tall{max-width:290px}
 <li><b>Your key:</b> add, change or remove your Google key.</li>
 <li><b>Share anonymized data with dev:</b> off unless you turn it on.</li>
 <li><b>Send Developer Feedback:</b> tell us what works and what doesn't.</li></ul>
-<div class="pair"><figure class="tall"><a href="assets/manual/menu.jpg"><img src="assets/manual/menu.jpg" width="360" height="1064" alt="Side menu with saved sessions, account, voice, units and key settings" loading="lazy"></a><figcaption>Open it with the button at the top left.</figcaption></figure></div>
+<h3>Signing in with Google</h3>
+<p>Signing in is optional, and it is separate from your key. Without it, your logbook and drives stay on your phone only. With it:</p>
+<ul><li>Each car's service logbook is copied to a Google Sheet in your own Google Drive.</li>
+<li>Receipt and part photos are backed up to your Drive.</li>
+<li>Maintenance schedules and drive history are saved to your Drive too.</li>
+<li>You can send a recorded drive to Google Sheets, with line charts.</li></ul>
+<p>The app can only reach files it created itself, not the rest of your Drive. To sign in, open the side menu and tap <b>Sign In with Google</b>.</p>
+<div class="pair"><figure class="tall"><a href="assets/manual/menu-signed-out.jpg"><img src="assets/manual/menu-signed-out.jpg" width="360" height="956" alt="Side menu when signed out, with the Sign In with Google button" loading="lazy"></a><figcaption>Signed out.</figcaption></figure><figure class="tall"><a href="assets/manual/menu.jpg"><img src="assets/manual/menu.jpg" width="360" height="1064" alt="Side menu when signed in, showing the account and Sign out" loading="lazy"></a><figcaption>Signed in.</figcaption></figure></div>
 <h2 id="safety">Safety and privacy</h2>
-<ul><li>Don't use your phone by hand while driving. Mount it and use voice.</li>
+<ul><li><b>Never hold your phone or look at it while driving.</b> Set everything up first, mount it, and use voice. Park before you look at the screen.</li>
+<li><b>Fully licensed drivers only.</b> Don't use the app with an instruction (learner's) permit or an intermediate license.</li>
 <li>EREN<small>OBD</small> reads your car's computers. It can't see brakes, tires or steering, and it can't tell you a car is safe. For anything safety-related, see a qualified mechanic.</li>
 <li>Your VIN is never uploaded to the developer.</li>
-<li>Read the <a href="privacy.html">privacy policy</a>.</li></ul>
+<li>Read the <a href="terms.html">terms of use</a> and the <a href="privacy.html">privacy policy</a>.</li></ul>
 <h2 id="help">If something isn't working</h2>
 <ul><li><b>Won't connect:</b> check the ignition is on, unplug and replug the adapter, and make sure no other scan app is using it.</li>
 <li><b>Readings show "--":</b> not read yet, or your car doesn't provide that one.</li>
