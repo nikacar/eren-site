@@ -60,7 +60,7 @@ ol.steps figure{max-width:300px;margin:12px auto 0}
 <p><a href="index.html">&larr; Back to home</a></p>
 <h1>EREN<small>OBD</small> owner's manual</h1>
 <p>Everything the app does, in plain English. It's a beta, so screens may change. Tap any picture to see it larger.</p>
-<nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#key">Getting your free key</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">The Dashboard</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
+<nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#key">Getting your free key</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data, charts and recording</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#blackbox">Black box recording</a></li><li><a href="#dash">Screens and the Cockpit</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
 <h2 id="start">Getting started</h2>
 <p>You need an Android phone and an OBD2 adapter. A wired USB adapter (we recommend the vLinker FS, with a USB-A to phone adapter) works best. Bluetooth and Wi-Fi adapters work too.</p>
 <ol><li>On your phone, <a href="https://appdistribution.firebase.google.com/i/428cbbb76fa2011f">join the beta</a> and install the app.</li>
@@ -84,61 +84,61 @@ ol.steps figure{max-width:300px;margin:12px auto 0}
 <h2 id="connect">Connecting to your car</h2>
 <ol><li>Plug the adapter into the OBD2 port, usually under the dash left of the steering wheel.</li>
 <li>Turn the ignition on, or start the engine.</li>
-<li>Pick your adapter in the list and tap <b>Connect</b>. Pair a Bluetooth adapter in Android's settings first.</li></ol>
-<figure class="ui"><a href="assets/manual/connect.jpg"><img src="assets/manual/connect.jpg" width="700" height="115" alt="Adapter list set to Wi-Fi OBD2, next to the Connect button" loading="lazy"></a><figcaption>Pick the adapter, then tap Connect.</figcaption></figure>
+<li>Pick your adapter in the list and tap <b>Connect</b>. Pair a Bluetooth adapter in Android's settings first. To disconnect, tap <b>Connected</b> at the top.</li></ol>
+<figure class="ui"><a href="assets/manual/connect.jpg"><img src="assets/manual/connect.jpg" width="700" height="126" alt="Adapter list set to OBDII, next to the Connect button" loading="lazy"></a><figcaption>Pick the adapter, then tap Connect.</figcaption></figure>
 <p>When a car you haven't saved is detected, you're asked whether to create a logbook for it.</p>
 <h2 id="codes">Trouble codes</h2>
-<p>Open <b>Diagnostic Trouble Codes</b> and tap <b>Scan</b>. Tap a code for what it means. Or just ask Eren to scan and explain.</p>
+<p>On the <b>Overview</b>, tap the card under your car to scan for codes. Tap it again to open them, then tap a code for what it means. Or just ask Eren to scan and explain.</p>
 <p>The app only <b>reads</b> from your car. It cannot clear codes or change anything.</p>
-<div class="pair"><figure class=""><a href="assets/manual/codes.jpg"><img src="assets/manual/codes.jpg" width="700" height="207" alt="Trouble code section showing three faults and the Scan button" loading="lazy"></a><figcaption>Scan, then tap a code.</figcaption></figure><figure class="tall"><a href="assets/manual/code-detail.jpg"><img src="assets/manual/code-detail.jpg" width="420" height="866" alt="Explanation of code P0305, a cylinder 5 misfire" loading="lazy"></a><figcaption>What a code means.</figcaption></figure></div>
+<div class="pair"><figure class=""><a href="assets/manual/codes.jpg"><img src="assets/manual/codes.jpg" width="700" height="207" alt="Trouble code section showing three faults and the Scan button" loading="lazy"></a><figcaption>Scan, then tap a code.</figcaption></figure><figure class="tall"><a href="assets/manual/code-detail.jpg"><img src="assets/manual/code-detail.jpg" width="420" height="867" alt="Explanation of code P0305, a cylinder 5 misfire" loading="lazy"></a><figcaption>What a code means.</figcaption></figure></div>
 <h2 id="live">Live data, charts and recording</h2>
-<ul><li><b>Live Data</b> shows readings as tiles. Use the sliders button to choose which ones you see.</li>
+<ul><li>The <b>Overview</b> shows your readings as tiles under <b>Live Telemetry</b>. Tap the sliders icon to choose which ones you see.</li>
 <li>Tap a tile for its own page with a live graph. Press and hold a tile to select several, then tap <b>REC &amp; Graph</b> to plot them together.</li>
-<li>Tap <b>REC</b> to record a drive, then view it as a graph.</li>
+<li>Tap <b>REC</b>, on the trouble codes screen, to record a drive, then view it as a graph.</li>
 <li>Ask for charts: <q>Plot RPM and throttle together.</q></li>
 <li>Faded or unverified readings haven't been confirmed for your car. Treat them as a hint, not a fact.</li></ul>
 <figure class="ui"><a href="assets/manual/live-data.jpg"><img src="assets/manual/live-data.jpg" width="700" height="327" alt="Live Data tiles for RPM, coolant, load, speed, voltage, throttle and fuel trims" loading="lazy"></a><figcaption>Live Data tiles, with the sliders button and REC.</figcaption></figure>
-<div class="pair"><figure class=""><a href="assets/manual/select.jpg"><img src="assets/manual/select.jpg" width="700" height="327" alt="One reading selected, with the REC and Graph button" loading="lazy"></a><figcaption>Hold a tile to select it.</figcaption></figure><figure class="tall"><a href="assets/manual/trend.jpg"><img src="assets/manual/trend.jpg" width="520" height="698" alt="Short term fuel trim page with its value, normal range and graph" loading="lazy"></a><figcaption>Tap a tile for its detail page.</figcaption></figure></div>
+<div class="pair"><figure class=""><a href="assets/manual/select.jpg"><img src="assets/manual/select.jpg" width="700" height="443" alt="One reading selected, with the REC and Graph button" loading="lazy"></a><figcaption>Hold a tile to select it.</figcaption></figure><figure class="tall"><a href="assets/manual/trend.jpg"><img src="assets/manual/trend.jpg" width="520" height="725" alt="Short term fuel trim page with its value, normal range and graph" loading="lazy"></a><figcaption>Tap a tile for its detail page.</figcaption></figure></div>
 <h2 id="mode06">Mode 06 monitors</h2>
-<p>These are your car's own self-test results. Open <b>Mode 06 Monitors</b> and tap <b>Scan Mode 06</b>. A result near its limit can warn you before a code appears. A test with no usable answer shows as unknown, not as passed.</p>
+<p>These are your car's own self-test results. They are on the Overview under <b>Mode 06 Monitors</b>; tap the circular arrow to read them again. A result near its limit can warn you before a code appears. A test with no usable answer shows as unknown, not as passed.</p>
 <figure class="ui"><a href="assets/manual/mode06.jpg"><img src="assets/manual/mode06.jpg" width="700" height="442" alt="Mode 06 results with misfire counts highlighted in red for cylinder 5" loading="lazy"></a><figcaption>Results outside their limits show in red.</figcaption></figure>
 <h2 id="talk">Talking to Eren</h2>
-<ul><li>Tap <b>Voice</b> and talk normally. After a quiet spell she waits in standby: say <q>Hey Eren</q> to wake her.</li>
+<ul><li>Tap <b>Talk</b> at the bottom of the screen and talk normally. After a quiet spell she waits in standby: say <q>Hey Eren</q> to wake her.</li>
 <li>Or type in the chat box.</li>
 <li>Use the <b>+</b> button to show her a photo, such as a spark plug, a leak or a receipt.</li>
 <li>Say <q>stop listening</q> to switch voice off.</li></ul>
-<figure class="ui"><a href="assets/manual/talk.jpg"><img src="assets/manual/talk.jpg" width="700" height="134" alt="Chat bar with the plus button, text box, send button and Voice button" loading="lazy"></a><figcaption>The chat bar: photo, typing and voice.</figcaption></figure>
-<figure class="ui"><a href="assets/manual/eren-chat.gif"><img src="assets/manual/eren-chat.gif" width="420" height="647" alt="Animation of typing a question about a rough cold idle and reading Eren's answer" loading="lazy"></a><figcaption>A typed question and answer, with no car connected.</figcaption></figure>
+<figure class="ui"><a href="assets/manual/talk.jpg"><img src="assets/manual/talk.jpg" width="700" height="130" alt="Chat bar with the plus button, text box and send button" loading="lazy"></a><figcaption>The chat bar on the Eren page: photos and typing.</figcaption></figure>
+<figure class="ui"><a href="assets/manual/eren-chat.gif"><img src="assets/manual/eren-chat.gif" width="420" height="777" alt="A question about a rough cold idle, then Eren's answer" loading="lazy"></a><figcaption>A typed question and answer, with no car connected.</figcaption></figure>
 <h3>Things to try</h3>
-<ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li><li><q>Show the dashboard</q>, <q>open the log book</q> or <q>go to details</q>.</li></ul>
+<ul><li><q>Why is my check-engine light on?</q></li><li><q>Did anything spike on that drive?</q></li><li><q>How does the fuel system look?</q></li><li><q>Any recalls on my car?</q></li><li><q>What grade am I on?</q></li><li><q>Show the cockpit</q>, <q>open service</q> or <q>go to the overview</q>.</li></ul>
 <h2 id="orange">The orange screen</h2>
 <p><b>Orange means your phone's internet signal is weak</b> and Eren's voice link is struggling. Nothing is wrong with your car. Warnings stay red or amber so they still stand out.</p>
 <ul><li><b>Reconnecting:</b> she may say something like <q>Finding a better connection</q> and keeps trying.</li>
 <li><b>Low-signal mode:</b> if she can't reconnect after about 20 seconds, your phone takes over. You can still ask short questions, and the answers are read in the phone's own voice, so they sound different and may take longer.</li>
 <li><b>Back to normal:</b> when the signal improves, the screen returns to its usual colors and Eren's voice comes back.</li></ul>
 <p>Live data, trouble codes and recording come straight from your car, so they don't need a signal. On phones older than Android 13, only the voice indicator turns orange.</p>
-<figure class="tall"><a href="assets/manual/orange.jpg"><img src="assets/manual/orange.jpg" width="420" height="867" alt="Dashboard turned orange with the message Weak signal, reconnecting" loading="lazy"></a><figcaption>Weak signal: the car readings keep updating.</figcaption></figure>
+<figure class="tall"><a href="assets/manual/orange.jpg"><img src="assets/manual/orange.jpg" width="420" height="867" alt="Cockpit turned orange, with the Talk button reading Weak signal" loading="lazy"></a><figcaption>Weak signal: the car readings keep updating.</figcaption></figure>
 <h2 id="watch">Watching and alerts</h2>
 <ul><li><q>Tell me my coolant temperature every 30 seconds.</q></li>
 <li><q>Warn me if coolant goes over 220.</q></li>
 <li><q>Cancel the alerts.</q></li></ul>
 <p>You can set alerts on RPM, speed, coolant and transmission temperature, fuel trims, airflow (MAF), engine load, throttle, battery voltage and tire pressure. Some depend on what your car reports.</p>
-<p>Alerts are spoken when voice is available, and otherwise arrive as a phone notification. They are an aid, not a substitute for watching your gauges.</p>
+<p>Alerts are spoken when voice is on or the app is on screen, and are written in the chat. The app never sends phone notifications. They are an aid, not a substitute for watching your gauges.</p>
 <h2 id="blackbox">Black box recording</h2>
 <p>Felt a clunk or a stumble? Say <q>Did you feel that?</q> or <q>Save that.</q> Eren saves the last five minutes of readings to your phone's Downloads folder, as evidence for you or your mechanic.</p>
-<h2 id="dash">The Dashboard</h2>
-<figure class="ui"><a href="assets/manual/tabs.jpg"><img src="assets/manual/tabs.jpg" width="700" height="69" alt="The Details, Dashboard and Log Book tabs" loading="lazy"></a><figcaption>The three tabs.</figcaption></figure>
-<p>The tabs at the top switch between <b>Details</b>, <b>Dashboard</b> and <b>Log Book</b>. You can also swipe left or right to move to the next tab. The Dashboard (available once connected) shows one large gauge and four smaller dials. Tap a small one to make it large, or tap <b>EDIT</b> to choose the readings and style. It shows no trouble codes or status messages; codes are on the Details screen. Set it up before you drive, and don't look at it while driving: it is for when you are parked, or for a passenger who is a fully licensed driver.</p>
-<div class="pair"><figure class="tall"><a href="assets/manual/dashboard.gif"><img src="assets/manual/dashboard.gif" width="320" height="660" alt="Animation of the Dashboard with speed, RPM and load dials moving" loading="lazy"></a><figcaption>The Dashboard on a demo drive. Tap the microphone to talk.</figcaption></figure></div>
+<h2 id="dash">Screens and the Cockpit</h2>
+<figure class="ui"><a href="assets/manual/tabs.jpg"><img src="assets/manual/tabs.jpg" width="700" height="129" alt="The bottom bar: Overview, Cockpit, Talk, Service and Eren" loading="lazy"></a><figcaption>The bar at the bottom.</figcaption></figure>
+<p>The bar at the bottom switches between <b>Overview</b>, <b>Cockpit</b>, <b>Service</b> and <b>Eren</b> (the chat), with <b>Talk</b> in the middle. You can also swipe left or right between screens. The Cockpit (available once connected) shows one large gauge and four cards below it. Tap a card to make it the large gauge. Pick <b>Custom</b> and tap <b>Edit readings</b> to choose your own. It shows no trouble codes; those are on the Overview. Set it up before you drive, and don't look at it while driving: it is for when you are parked, or for a passenger who is a fully licensed driver.</p>
+<div class="pair"><figure class="tall"><a href="assets/manual/dashboard.gif"><img src="assets/manual/dashboard.gif" width="320" height="660" alt="Animation of the Cockpit speed gauge and cards changing" loading="lazy"></a><figcaption>The Cockpit on a demo drive.</figcaption></figure></div>
 <h2 id="logbook">Car logbook</h2>
-<ul><li>Tap the <b>Log Book</b> tab. Each car has its own history, and the red number shows how many services are due.</li>
+<ul><li>Tap <b>Service</b> at the bottom. Each car has its own history, and the red number shows how many services are due.</li>
 <li>A service with no record shows as <b>due</b> once your car has passed the mileage for it. <b>No record yet</b> appears only when the odometer reading isn't known.</li>
 <li>Services that are due by time show the date.</li>
 <li>Say <q>I just changed the oil</q>, or tap to log a service with cost, parts and photos.</li>
 <li><b>Import service history</b> from a PDF or a photo.</li>
 <li>See what's coming due. Tap a service for what's involved and a search for how-to videos on YouTube.</li>
 <li>Sign in with Google to keep a copy in your own Google Sheet.</li></ul>
-<div class="pair"><figure class="tall"><a href="assets/manual/logbook.jpg"><img src="assets/manual/logbook.jpg" width="420" height="869" alt="Car logbook with services listed as due, due soon and up to date" loading="lazy"></a><figcaption>What needs attention comes first.</figcaption></figure></div>
+<div class="pair"><figure class="tall"><a href="assets/manual/logbook.jpg"><img src="assets/manual/logbook.jpg" width="420" height="869" alt="Service page listing the services that are overdue" loading="lazy"></a><figcaption>What needs attention comes first.</figcaption></figure></div>
 <h2 id="menu">The side menu</h2><p>Tap the menu button (three lines, top left) to open it.</p>
 <ul><li><b>Saved sessions:</b> past drives and chats. Share one as a PDF, or export it to give to Gemini or another AI.</li>
 <li><b>Voice</b> and <b>Units</b> (°F and mph, or °C and km/h).</li>
@@ -152,7 +152,7 @@ ol.steps figure{max-width:300px;margin:12px auto 0}
 <li>Maintenance schedules and drive history are saved to your Drive too.</li>
 <li>You can send a recorded drive to Google Sheets, with line charts.</li></ul>
 <p>The app can only reach files it created itself, not the rest of your Drive. To sign in, open the side menu and tap <b>Sign In with Google</b>.</p>
-<div class="pair"><figure class="tall"><a href="assets/manual/menu-signed-out.jpg"><img src="assets/manual/menu-signed-out.jpg" width="360" height="956" alt="Side menu when signed out, with the Sign In with Google button" loading="lazy"></a><figcaption>Signed out.</figcaption></figure><figure class="tall"><a href="assets/manual/menu.jpg"><img src="assets/manual/menu.jpg" width="360" height="1064" alt="Side menu when signed in, showing the account and Sign out" loading="lazy"></a><figcaption>Signed in.</figcaption></figure></div>
+<div class="pair"><figure class="tall"><a href="assets/manual/menu-signed-out.jpg"><img src="assets/manual/menu-signed-out.jpg" width="360" height="956" alt="Side menu when signed out, with the Sign In with Google button" loading="lazy"></a><figcaption>Signed out.</figcaption></figure><figure class="tall"><a href="assets/manual/menu.jpg"><img src="assets/manual/menu.jpg" width="360" height="1040" alt="Side menu when signed in, showing the account and Sign out" loading="lazy"></a><figcaption>Signed in.</figcaption></figure></div>
 <h2 id="safety">Safety and privacy</h2>
 <ul><li><b>Never hold your phone or look at it while driving.</b> Set everything up first, mount it, and use voice. Park before you look at the screen.</li>
 <li><b>Fully licensed drivers only.</b> Don't use the app with an instruction (learner's) permit or an intermediate license.</li>
