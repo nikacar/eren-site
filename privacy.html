@@ -37,7 +37,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <div class="wrap">
     <a class="back" href="./">&larr; Back to EREN<span class="obd">OBD</span></a>
     <h1>Privacy policy</h1>
-    <p class="lead">Effective December 1, 2026, updated December 16, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
+    <p class="lead">Effective December 1, 2026, updated December 21, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
   </div>
 </header>
 
@@ -52,7 +52,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <li>EREN<span class="obd">OBD</span> reads data from your vehicle through an OBD2 adapter and uses an AI assistant, Eren, to explain it.</li>
   <li>Most data stays on your phone. Some features send data to other companies, such as Google. They are listed below.</li>
   <li>We do not sell your data and we show no ads. The app has no advertising, analytics or crash-reporting tools.</li>
-  <li>Sharing diagnostic data with the developer is <strong>off</strong> unless you tick the optional box when you first agree to the Terms of Use. You can change it any time in the side menu (&ldquo;Share anonymized data with dev&rdquo;). It never includes your VIN.</li>
+  <li>Sharing diagnostic data with the developer is <strong>off</strong> unless you tick the optional box when you first agree to the Terms of Use. You can change it any time in the side menu (&ldquo;Share anonymized data with dev&rdquo;). What it sends never includes your full VIN.</li>
   <li>Signing in with Google is optional.</li>
 </ul>
 
@@ -71,20 +71,32 @@ footer p{max-width:760px;margin:0 auto 6px}
 <div class="scroll">
 <table>
   <tr><th>Feature</th><th>What is sent</th><th>To whom</th><th>Why</th></tr>
-  <tr><td><strong>Eren, the assistant</strong></td><td>Your voice (while voice mode is on), your typed messages, your vehicle's readings and fault codes, vehicle details, and context such as your current street name or address when it is relevant to your question</td><td>Google (Gemini API)</td><td>To produce Eren's answers</td></tr>
-  <tr><td><strong>Files you choose to share</strong> (optional)</td><td>Photos, documents and manuals you pick in the app. A service history document may include your VIN, name or address.</td><td>Google (Gemini API), with your own key</td><td>To answer your question, or to fill in your logbook and specs</td></tr>
-  <tr><td><strong>Google sign-in</strong> (optional)</td><td>Your Google account email and name; files the app creates in your own Google Drive and Sheets</td><td>Google</td><td>To back up your logbook and drive records to your own Drive and Sheets</td></tr>
-  <tr><td><strong>VIN decoding</strong></td><td>Your vehicle's VIN</td><td>U.S. NHTSA vPIC service (vpic.nhtsa.dot.gov)</td><td>To look up make, model and year</td></tr>
-  <tr><td><strong>Vehicle signal definitions</strong></td><td>Requests that name your vehicle's make, model and year, and your IP address</td><td>GitHub (the OBDb project)</td><td>To download the readings your vehicle supports</td></tr>
-  <tr><td><strong>Sharing with the developer</strong> (optional, off unless you choose it)</td><td>A diagnostic log of messages between the adapter and your vehicle, a vehicle profile, the vehicle make, model and year, a platform code (the first 8 characters of the VIN and the model-year character, with no plant or serial digits), your phone model, Android version and the app version. <strong>Never your full VIN, name or email.</strong></td><td>The developer, stored in Google Firebase Storage</td><td>To fix bugs and improve support for more vehicles</td></tr>
-  <tr><td><strong>Remote on/off check</strong> (test builds)</td><td>A request for a small settings file; the host can see your IP address and the app version</td><td>The host of that file</td><td>So the developer can switch off test builds</td></tr>
+  <tr><td><strong>Eren, the assistant</strong></td><td>Your voice (while voice mode is on), your typed messages, your vehicle&rsquo;s readings and fault codes, vehicle details, and, when relevant to your question, logbook entries, drive history and your current street name or address</td><td>Google (Gemini API), passing through a small server we run on Google Cloud for typed questions and other one-off requests. Voice connects to Google directly.</td><td>To produce Eren&rsquo;s answers, spoken alerts and vehicle pictures</td></tr>
+  <tr><td><strong>Files you choose to share</strong> (optional)</td><td>Photos and documents you attach to a chat or import as service history. They may include your VIN, name or address.</td><td>Google (Gemini API), through our server</td><td>To answer your question, or to fill in your logbook</td></tr>
+  <tr><td><strong>Proof the request comes from the app</strong></td><td>A check by Google Play Integrity and Firebase App Check about your device and app install, and your IP address</td><td>Google</td><td>To keep other people from using our server</td></tr>
+  <tr><td><strong>Google sign-in</strong> (optional)</td><td>Your Google account email and name; files the app creates in your own Google Drive and Sheets, including your logbook, drive history, maintenance schedules and receipt photos</td><td>Google</td><td>To back up your records to your own Drive and Sheets, and to bring your logbook to a second phone</td></tr>
+  <tr><td><strong>VIN decoding</strong></td><td>Your vehicle&rsquo;s VIN</td><td>U.S. NHTSA vPIC service (vpic.nhtsa.dot.gov)</td><td>To look up make, model and year</td></tr>
+  <tr><td><strong>Known problems lookup</strong></td><td>Your vehicle&rsquo;s make, model and year, and your IP address</td><td>U.S. NHTSA (api.nhtsa.gov)</td><td>To find owner complaints for your kind of vehicle</td></tr>
+  <tr><td><strong>Vehicle signal definitions</strong></td><td>Requests that name your vehicle&rsquo;s make, model and year, and your IP address</td><td>GitHub (the OBDb project)</td><td>To download the readings your vehicle supports</td></tr>
+  <tr><td><strong>Street names</strong> (if you allow location)</td><td>Your coordinates</td><td>Your phone&rsquo;s location lookup service (usually Google)</td><td>To show the road you are on</td></tr>
+  <tr><td><strong>Sharing with the developer</strong> (optional, off unless you choose it)</td><td>The items listed under &ldquo;What sharing with the developer sends&rdquo; below. <strong>Never your full VIN, name or email.</strong></td><td>The developer, stored in Google Firebase Storage</td><td>To fix bugs and improve support for more vehicles</td></tr>
+  <tr><td><strong>Feedback you email</strong> (only if you send it)</td><td>Your email address and message. The app&rsquo;s feedback button fills in your phone model, Android and app versions, vehicle and platform code, <strong>not your full VIN</strong>. You can delete any of it before sending.</td><td>The developer, through your email provider</td><td>To answer you and fix problems</td></tr>
 </table>
 </div>
 
-<p><strong>Eren and your voice.</strong> Voice mode streams your microphone audio to Google while it is on. It also turns on by itself when you open the app with no car connected, so that Eren can offer to connect, if you have allowed the microphone and set up a key. When it is asleep and listening only for &ldquo;Hey Eren&rdquo;, the phrase is spotted by Android's speech recognizer. No audio is sent to Gemini until you wake it.</p>
+<p><strong>Eren and your voice.</strong> Voice mode streams your microphone audio to Google while it is on. It also turns on by itself when you open the app with no car connected, so that Eren can offer to connect, if you have allowed the microphone. When it is asleep and listening only for &ldquo;Hey Eren&rdquo;, the phrase is spotted by Android&rsquo;s speech recognizer. It works on your phone where your phone supports that; otherwise your phone&rsquo;s speech service may process the audio on its own servers. No audio is sent to Gemini until you wake it.</p>
 <p><strong>Location.</strong> If you allow location, the app uses it to show your road, speed and elevation and to record where your drives happened. A street name or address may be passed to Eren when that helps answer a question. You can refuse the permission, and most features still work.</p>
-<p><strong>No VIN is shared.</strong> Before anything is sent to the developer, the app removes the adapter's replies to VIN requests from the log and cuts any VIN it finds to the platform code (for example <code>JTDKN3DU*C*******</code>). The platform code says which kind of vehicle it is, not which one. The log is otherwise a technical record of adapter messages, such as engine readings and module identifiers.</p>
-<p><strong>Google's use of your data.</strong> Eren runs on Google's Gemini API. During the beta, requests may go through the developer's shared Gemini key, or through a personal key you enter in the app. Google's terms for the API say how it handles content you send, and that can differ between unpaid and paid usage, including whether content may be used to improve Google's products and whether people may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Do not tell Eren anything you would not want Google to receive.</p>
+<h3>What sharing with the developer sends</h3>
+<p>Only if you turn it on. It is sent automatically, for example when a connection to your vehicle ends.</p>
+<ul>
+  <li>A log of the messages between the adapter and your vehicle while the app connects and scans, with the time of day of each. The log is emptied when you turn sharing on, so nothing recorded before that is sent.</li>
+  <li>A vehicle profile: which computers answered, their software, calibration and part numbers, the readings they support and their values at that moment, trouble codes and self-test results.</li>
+  <li>A report when a reading looks wrong.</li>
+  <li>Your vehicle&rsquo;s year, make and model, and a platform code (the first 8 characters of the VIN and the model-year character, with no plant or serial digits).</li>
+  <li>Your phone model, Android version and the app version.</li>
+</ul>
+<p><strong>No full VIN is shared this way.</strong> Before anything is sent, the app removes the adapter&rsquo;s replies to VIN requests from the log and cuts any VIN it finds to the platform code (for example <code>JTDKN3DU*C*******</code>). The platform code says which kind of vehicle it is, not which one.</p>
+<p><strong>Google&rsquo;s use of your data.</strong> Eren runs on Google&rsquo;s Gemini API. During the beta it uses the unpaid tier, and Google may use what is sent to improve its products, and people at Google may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Do not tell Eren anything, or attach anything, that you would not want Google to receive.</p>
 
 <h3>1.3 What we do not do</h3>
 <ul>
@@ -101,9 +113,8 @@ footer p{max-width:760px;margin:0 auto 6px}
   <tr><td>Bluetooth and nearby devices</td><td>To connect to your OBD2 adapter</td></tr>
   <tr><td>Location</td><td>Road, speed, elevation and drive records</td></tr>
   <tr><td>Microphone</td><td>Voice conversations with Eren</td></tr>
-  <tr><td>Notifications</td><td>Important alerts, such as fault codes and warnings</td></tr>
   <tr><td>Foreground services</td><td>To keep the adapter connection and voice running while the app is in the background</td></tr>
-  <tr><td>Internet and network state</td><td>Eren, VIN lookup, signal definitions and Google sync</td></tr>
+  <tr><td>Internet and network state</td><td>Eren, VIN lookup, signal definitions, Google sync and sharing</td></tr>
 </table>
 </div>
 <p>You can change these in your phone's settings at any time.</p>

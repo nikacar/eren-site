@@ -170,6 +170,27 @@ footer p{max-width:760px;margin:0 auto 6px}
   html{scroll-behavior:auto}
 }
 .story{max-width:660px;margin:28px auto 0;font-size:1.14rem}.story p+p{margin-top:16px}.story b{color:#fff}.story .sig{color:var(--muted);font-size:1rem}
+.share{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;max-width:900px;margin:32px auto 0;align-items:start}
+.ticks.no li:before{content:"\2715";background:rgba(159,176,198,.14);color:var(--muted)}
+@media (max-width:860px){.share{grid-template-columns:1fr}}
+/* adapter comparison */
+.adapters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ad{display:flex;flex-direction:column;border:1px solid #1e324f;border-radius:14px;background:#0b1424;text-align:center;overflow:hidden}
+.ad.pick{border-color:#00e5ff;box-shadow:0 0 24px rgba(0,229,255,.18)}
+.ad>div{padding:14px 8px;border-bottom:1px solid #1e324f}
+.ad .how{min-height:176px}
+.ad svg{width:42px;height:42px;fill:none;stroke:#00e5ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ad h4{margin:8px 0 4px;color:#fff;font-size:1rem}
+.ad b{display:block;color:#fff}
+.ad small{display:block;color:#9fb0c6;font-size:.8rem;line-height:1.35;margin-top:4px;min-height:2.7em}
+.ad .how small{min-height:0}
+.ad .cost{font-size:1.6rem;font-weight:800;color:#34d399;letter-spacing:.06em}
+.ad .cost i{font-style:normal;color:#2a3d5c}
+.ad .os{display:block;font-weight:700;font-size:.9rem;color:#34d399}
+.ad .os.no{color:#6b7d96;text-decoration:line-through}
+.ad .buy{display:block;padding:12px 6px;font-weight:700;font-size:.85rem;margin-top:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:600px){.adapters{grid-template-columns:1fr}.ad .how,.ad small{min-height:0}}
 </style>
 </head>
 <body>
@@ -223,11 +244,49 @@ footer p{max-width:760px;margin:0 auto 6px}
     <div class="wrap">
       <h2 class="rv">I&rsquo;m no mechanic. <span class="grad">Here&rsquo;s why I built this.</span></h2>
       <div class="story rv">
-        <p>I like doing my own car repairs and maintenance, but I don&rsquo;t really know what I&rsquo;m doing. I watch a lot of videos online and follow a lot of tutorials. When it comes to diagnosing a problem, though, I don&rsquo;t know what the data means or how to use it.</p>
-        <p>I always wished I had a mechanic friend to help me understand which cues to watch for, how the OBD data streams affect each other, and which numbers are early signs of trouble.</p>
+        <p>I built this app for myself first, to get a little help keeping my aging vehicles going. I live on a small rural island, and there isn&rsquo;t a lot of mechanical help out here. It can take weeks to get seen by the pro shop in town. They&rsquo;re always helpful, but they&rsquo;re also expensive for a guy with two kids and a mortgage.</p>
+        <p>Sometimes you really do need a pro. Just as often, doing it yourself is fine, and I lean that way. I watch a lot of videos and follow a lot of tutorials, but when it came to diagnosing a problem, I didn&rsquo;t know what the data meant or what to do with it.</p>
+        <p>I wished I had a mechanic friend to tell me which numbers to watch and which ones are early signs of trouble.</p>
         <p><b>So I built one.</b></p>
-        <p>It&rsquo;s no substitute for a real mechanic&rsquo;s experience and trained eyes, but ERENobd just might help you make smarter decisions about your car.</p>
+        <p>It&rsquo;s no substitute for a real mechanic&rsquo;s experience and trained eyes, but it just might help you make smarter decisions about your car.</p>
         <p class="sig">&mdash; The maker of ERENobd</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BETA ================= -->
+  <section id="beta">
+    <div class="wrap">
+      <h2 class="rv">This is a beta. <span class="grad">Your feedback means a lot to me.</span></h2>
+      <div class="story rv">
+        <p>Some things will be rough, and some will be flat wrong. When you find one, <a href="mailto:kpekoz@gmail.com">email me</a>. I read it.</p>
+        <p>You can also let your copy of Eren send me diagnostic data. That&rsquo;s <b>off unless you turn it on</b>, and you can turn it off again any time in the side menu. Here&rsquo;s exactly what I get if you do. It&rsquo;s how I make Eren work on cars I don&rsquo;t own.</p>
+      </div>
+      <div class="share">
+        <div class="panel rv">
+          <h3>What comes to me</h3>
+          <ul class="ticks">
+            <li>The back-and-forth between your adapter and your car while Eren connects and scans, with the time of each message. The log starts fresh when you turn sharing on.</li>
+            <li>A rundown of your car&rsquo;s computers: which ones answered, their software and part numbers, what they can report and what they read at that moment, trouble codes and self-test results.</li>
+            <li>Year, make and model, and the first part of the VIN. That says what kind of car it is, not which one.</li>
+            <li>Your phone model, Android version and app version.</li>
+            <li>A note when a reading looks wrong, so I can fix the math.</li>
+          </ul>
+        </div>
+        <div class="panel rv">
+          <h3>What doesn&rsquo;t</h3>
+          <ul class="ticks no">
+            <li>Your name or email</li>
+            <li>Your full VIN</li>
+            <li>Your location</li>
+            <li>What you say or type to Eren</li>
+            <li>Your photos, logbook or Google account</li>
+          </ul>
+        </div>
+      </div>
+      <div class="story rv">
+        <p>One more thing you should know. Sharing with me is separate from talking to Eren. What you say or type to her, along with the car data she needs to answer, goes to Google, which runs the AI. The beta uses Google&rsquo;s free tier, and Google may use what&rsquo;s sent there to improve its products. So don&rsquo;t tell Eren anything you&rsquo;d want kept private.</p>
+        <p>The full details are in the <a href="privacy.html">privacy policy</a>.</p>
       </div>
     </div>
   </section>
@@ -355,12 +414,28 @@ footer p{max-width:760px;margin:0 auto 6px}
       <h2 class="rv">Frequently asked questions</h2>
       <div class="faq">
         <details><summary>When can I get it?</summary><p>EREN<span class="obd">OBD</span> isn't available to download yet. This page will be updated when it is.</p></details>
-        <details id="adapters"><summary>How do I connect my phone to the car?</summary><p>You need an Android phone and an OBD2 adapter (USB, Wi-Fi, or Bluetooth) that plugs into your car's diagnostic port (most cars built since 1996 in the US have one). Any OBD2 adapter should work. We recommend a wired USB adapter.</p>
-          <ul class="links">
-            <li><a href="https://a.co/d/0a946D20" target="_blank" rel="noopener noreferrer">vLinker MC+</a></li>
-            <li><a href="https://a.co/d/08YtTsvd" target="_blank" rel="noopener noreferrer">vLinker FS</a> &mdash; our top pick. It's a USB-A adapter, so you'll also need a <a href="https://a.co/d/079RQga3" target="_blank" rel="noopener noreferrer">USB-A to phone adapter</a> like this one.</li>
-            <li><a href="https://a.co/d/00eAd56v" target="_blank" rel="noopener noreferrer">Veepeak Mini</a></li>
-          </ul></details>
+        <details id="adapters"><summary>How do I connect my phone to the car?</summary><p>You need an Android phone and an OBD2 adapter (USB, Wi-Fi, or Bluetooth) that plugs into your car's diagnostic port (most cars built since 1996 in the US have one). Any OBD2 adapter should work. Here are three we suggest, and why you might pick each:</p>
+          <div class="adapters">
+            <div class="ad pick">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="20" r="2"/><path d="M12 18V3M9 6l3-3 3 3M12 15l-5-3V9M12 12l5-3V8"/><circle cx="7" cy="8" r="1.4"/><path d="M15.6 5.6h2.8v2.8h-2.8z"/></svg><h4>vLinker FS</h4><b>USB cable</b><small>Fastest data. Our top pick.</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 2 of 3">$$<i>$</i></span><small>A little less than the MC+</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os no">&#10007; iPhone</span><small>Through a USB cable</small></div>
+              <a class="buy" href="https://a.co/d/08YtTsvd" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (vLinker FS)</span></a>
+            </div>
+            <div class="ad">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/><path d="M3 12h.5M20.5 12h.5"/></svg><h4>vLinker MC+</h4><b>Wireless</b><small>No cable to run</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 3 of 3">$$$<i></i></span><small>Most expensive</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os">&#10003; iPhone</span><small>Ready for Eren on iPhone, later</small></div>
+              <a class="buy" href="https://a.co/d/0a946D20" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (vLinker MC+)</span></a>
+            </div>
+            <div class="ad">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/><path d="M3 12h.5M20.5 12h.5"/></svg><h4>Veepeak Mini</h4><b>Wireless</b><small>The budget choice</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 1 of 3">$<i>$$</i></span><small>Inexpensive</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os no">&#10007; iPhone</span><small>Android only</small></div>
+              <a class="buy" href="https://a.co/d/00eAd56v" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (Veepeak Mini)</span></a>
+            </div>
+          </div>
+          <p>The vLinker FS has a USB-A plug, so you&rsquo;ll also need a <a href="https://a.co/d/079RQga3" target="_blank" rel="noopener noreferrer">USB-A to phone adapter</a>.</p></details>
         <details><summary>Do I have to pay for anything?</summary><p>No. Eren's voice and chat are free to use, with a daily allowance that resets the next day. Nothing to set up, no key, no credit card.</p></details>
         <details><summary>Is it hard to use?</summary><p>It's designed not to be. If you can ask a question, you can use EREN<span class="obd">OBD</span>. The explanations are written for people who don't know a fuel trim from a fuel pump.</p></details>
         <details><summary>Will it work without internet?</summary><p>Live gauges, trouble codes and your logbook are designed to work offline. The voice assistant and drive analysis need a connection.</p></details>

@@ -53,6 +53,24 @@ ol.steps{list-style:none;padding:0;counter-reset:s}
 ol.steps>li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
 ol.steps>li>b:first-child::before{content:counter(s);display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--accent);color:#061320;text-align:center;margin-right:10px}
 ol.steps figure{max-width:300px;margin:12px auto 0}
+/* adapter comparison */
+.adapters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ad{display:flex;flex-direction:column;border:1px solid #1e324f;border-radius:14px;background:#0b1424;text-align:center;overflow:hidden}
+.ad.pick{border-color:#00e5ff;box-shadow:0 0 24px rgba(0,229,255,.18)}
+.ad>div{padding:14px 8px;border-bottom:1px solid #1e324f}
+.ad .how{min-height:176px}
+.ad svg{width:42px;height:42px;fill:none;stroke:#00e5ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ad h4{margin:8px 0 4px;color:#fff;font-size:1rem}
+.ad b{display:block;color:#fff}
+.ad small{display:block;color:#9fb0c6;font-size:.8rem;line-height:1.35;margin-top:4px;min-height:2.7em}
+.ad .how small{min-height:0}
+.ad .cost{font-size:1.6rem;font-weight:800;color:#34d399;letter-spacing:.06em}
+.ad .cost i{font-style:normal;color:#2a3d5c}
+.ad .os{display:block;font-weight:700;font-size:.9rem;color:#34d399}
+.ad .os.no{color:#6b7d96;text-decoration:line-through}
+.ad .buy{display:block;padding:12px 6px;font-weight:700;font-size:.85rem;margin-top:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:600px){.adapters{grid-template-columns:1fr}.ad .how,.ad small{min-height:0}}
 </style>
 </head>
 <body>
@@ -62,7 +80,28 @@ ol.steps figure{max-width:300px;margin:12px auto 0}
 <p>Everything the app does, in plain English. It's still being built, so screens may change. Tap any picture to see it larger.</p>
 <nav class="toc"><b>Contents</b><ol><li><a href="#start">Getting started</a></li><li><a href="#connect">Connecting to your car</a></li><li><a href="#codes">Trouble codes</a></li><li><a href="#live">Live data and charts</a></li><li><a href="#mode06">Mode 06 monitors</a></li><li><a href="#talk">Talking to Eren</a></li><li><a href="#orange">The orange screen</a></li><li><a href="#watch">Watching and alerts</a></li><li><a href="#saved">Your saved drives</a></li><li><a href="#dash">Screens and the Cockpit</a></li><li><a href="#logbook">Car logbook</a></li><li><a href="#menu">The side menu</a></li><li><a href="#safety">Safety and privacy</a></li><li><a href="#help">If something isn't working</a></li></ol></nav>
 <h2 id="start">Getting started</h2>
-<p>You need an Android phone and an OBD2 adapter. A wired USB adapter (we recommend the vLinker FS, with a USB-A to phone adapter) works best. Bluetooth and Wi-Fi adapters work too.</p>
+<p>You need an Android phone and an OBD2 adapter. Any OBD2 adapter should work, over USB, Bluetooth or Wi-Fi. Here are three we suggest, and why you might pick each:</p>
+          <div class="adapters">
+            <div class="ad pick">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="20" r="2"/><path d="M12 18V3M9 6l3-3 3 3M12 15l-5-3V9M12 12l5-3V8"/><circle cx="7" cy="8" r="1.4"/><path d="M15.6 5.6h2.8v2.8h-2.8z"/></svg><h4>vLinker FS</h4><b>USB cable</b><small>Fastest data. Our top pick.</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 2 of 3">$$<i>$</i></span><small>A little less than the MC+</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os no">&#10007; iPhone</span><small>Through a USB cable</small></div>
+              <a class="buy" href="https://a.co/d/08YtTsvd" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (vLinker FS)</span></a>
+            </div>
+            <div class="ad">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/><path d="M3 12h.5M20.5 12h.5"/></svg><h4>vLinker MC+</h4><b>Wireless</b><small>No cable to run</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 3 of 3">$$$<i></i></span><small>Most expensive</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os">&#10003; iPhone</span><small>Ready for Eren on iPhone, later</small></div>
+              <a class="buy" href="https://a.co/d/0a946D20" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (vLinker MC+)</span></a>
+            </div>
+            <div class="ad">
+              <div class="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"/><path d="M3 12h.5M20.5 12h.5"/></svg><h4>Veepeak Mini</h4><b>Wireless</b><small>The budget choice</small></div>
+              <div><span class="cost" role="img" aria-label="Price level 1 of 3">$<i>$$</i></span><small>Inexpensive</small></div>
+              <div><span class="os">&#10003; Android</span><span class="os no">&#10007; iPhone</span><small>Android only</small></div>
+              <a class="buy" href="https://a.co/d/00eAd56v" target="_blank" rel="noopener noreferrer">View on Amazon<span class="sr"> (Veepeak Mini)</span></a>
+            </div>
+          </div>
+          <p>The vLinker FS has a USB-A plug, so you&rsquo;ll also need a <a href="https://a.co/d/079RQga3" target="_blank" rel="noopener noreferrer">USB-A to phone adapter</a>.</p>
 <ol><li>Install the app on your Android phone (not available to download yet).</li>
 <li>Read and accept the terms of use.</li>
 <li>Connect your adapter and start talking. Voice and chat work right away, free, with no key or sign-up.</li></ol>
