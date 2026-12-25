@@ -62,12 +62,16 @@ p{margin:0}
 .wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.72s}
 @keyframes wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 
-/* phones */
-.stage{position:relative;height:620px}
-.device{position:absolute;width:260px;background:#0d1524;border:1px solid #2b4268;border-radius:38px;padding:9px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(0,229,255,.14)}
+/* phones. --mx and --my follow the pointer (-1 to 1) and --sc follows the scroll (0 to 1); the script below sets them.
+   --turn is each phone's angle in degrees, which also sets how much of its side edge shows. */
+.stage{position:relative;height:620px;perspective:1300px;--mx:0;--my:0;--sc:0;--drift:80px}
+.device{position:absolute;width:260px;background:#0d1524;border:1px solid #2b4268;border-radius:38px;padding:9px;box-shadow:calc(var(--turn) * -.55px) 0 0 #24395e,0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(0,229,255,.14)}
 .device img{display:block;width:100%;height:auto;border-radius:30px}
-.device.a{right:6%;top:0;transform:rotate(5deg);animation:float 7s ease-in-out infinite;z-index:2}
-.device.b{left:2%;top:70px;transform:rotate(-7deg) scale(.9);animation:float 8s ease-in-out -2s infinite;z-index:1;opacity:.95}
+.device::after{content:"";position:absolute;inset:9px;border-radius:30px;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 49%,transparent 66%) no-repeat;background-size:250% 100%;background-position:calc(50% - var(--mx) * 70% - var(--sc) * 60%) 0}
+.device.a{right:6%;top:0;z-index:2;animation:float 7s ease-in-out infinite;--turn:calc(-13 + var(--mx) * 15 + var(--sc) * 20);
+  transform:translate3d(calc(var(--mx) * 22px),calc(var(--my) * 16px - var(--sc) * var(--drift)),40px) rotateX(calc(var(--my) * -9deg)) rotateY(calc(var(--turn) * 1deg)) rotate(5deg)}
+.device.b{left:2%;top:70px;z-index:1;opacity:.95;animation:float 8s ease-in-out -2s infinite;--turn:calc(16 + var(--mx) * 10 - var(--sc) * 14);
+  transform:translate3d(calc(var(--mx) * 9px),calc(var(--my) * 7px - var(--sc) * var(--drift) * .3),-40px) rotateX(calc(var(--my) * -6deg)) rotateY(calc(var(--turn) * 1deg)) rotate(-7deg) scale(.92)}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
 .gauge{position:absolute;width:104px;z-index:3;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--muted);filter:drop-shadow(0 8px 20px rgba(0,229,255,.25))}
 .gauge svg{width:100%;display:block}
@@ -160,7 +164,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   section{padding:60px 0}
   .hero{padding:110px 0 56px}
-  .stage{height:540px;max-width:420px;margin:0 auto;width:100%}
+  .stage{height:540px;max-width:420px;margin:28px auto 0;width:100%;--drift:20px}
   .device{width:220px}
   .gauge{width:84px}
   .brand div>span{display:none}
@@ -463,6 +467,43 @@ footer p{max-width:760px;margin:0 auto 6px}
 function openFromHash(){var d=location.hash&&document.querySelector(location.hash);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'});}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.jump');if(a){var d=document.querySelector(a.getAttribute('href'));if(d){d.open=true;}}});
 window.addEventListener('hashchange',openFromHash);openFromHash();
+
+// The two phones at the top lean toward the mouse and turn a little as the page scrolls.
+// On a touch screen only scrolling moves them, and nothing moves for people who ask for reduced motion.
+(function(){
+  var stage=document.querySelector('.stage');
+  if(!stage||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var aim={mx:0,my:0,sc:0},now={mx:0,my:0,sc:0},running=false;
+  function clamp(v,low){return Math.max(low,Math.min(1,v));}
+  function frame(){
+    var moving=false;
+    for(var k in aim){
+      now[k]+=(aim[k]-now[k])*.09;
+      if(Math.abs(aim[k]-now[k])>.001)moving=true;else now[k]=aim[k];
+      stage.style.setProperty('--'+k,now[k].toFixed(4));
+    }
+    running=moving;
+    if(moving)requestAnimationFrame(frame);
+  }
+  function go(){if(!running){running=true;requestAnimationFrame(frame);}}
+  addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch')return;
+    var box=stage.getBoundingClientRect();
+    aim.mx=clamp((e.clientX-box.left-box.width/2)/(innerWidth/2),-1);
+    aim.my=clamp((e.clientY-box.top-box.height/2)/(innerHeight/2),-1);
+    go();
+  },{passive:true});
+  document.documentElement.addEventListener('pointerleave',function(){aim.mx=0;aim.my=0;go();});
+  function scrolled(){
+    var box=stage.getBoundingClientRect();
+    var start=Math.max(0,box.top+scrollY-innerHeight*.35);
+    aim.sc=clamp((scrollY-start)/box.height,0);
+    go();
+  }
+  addEventListener('scroll',scrolled,{passive:true});
+  addEventListener('resize',scrolled,{passive:true});
+  scrolled();
+})();
 </script>
 
 <footer>
