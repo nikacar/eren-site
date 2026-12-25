@@ -125,6 +125,41 @@ p{margin:0}
 @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
 .example-note{font-size:.78rem;color:var(--muted);margin-top:12px}
 
+/* The conversation, the code scan and the "Hey Eren" line play when the script adds .play. Without it all is shown. */
+.chat{position:relative}
+.chat.play .bubble{opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease}
+.chat.play .bubble.on{opacity:1;transform:none}
+.chat .bubble.pending{position:absolute;margin:0}
+
+.ask.play{display:inline-grid;vertical-align:top}
+.ask .q{grid-area:1/1;visibility:hidden}
+.ask .q.on{visibility:visible}
+.ask .q>*{opacity:0;transition:opacity .2s}
+.ask .q>.on{opacity:1}
+.hey.quiet .wave i{animation-name:hush}
+/* On a phone the question always takes its own line, so the pill does not change shape as they take turns. */
+@media (max-width:600px){.ask.play{display:grid}.hey{border-radius:24px;text-align:left}}
+.chat .bubble:last-child{width:fit-content}
+@keyframes hush{0%,100%{transform:scaleY(.14)}50%{transform:scaleY(.3)}}
+
+.scan{max-width:540px;margin:34px auto 0;text-align:left}
+.scan-head{display:flex;align-items:center;gap:14px;padding-bottom:14px}
+.scan-head b{display:block;color:#fff}
+.scan-status{color:var(--muted);font-size:.9rem}
+.lamp{width:46px;height:31px;flex:none;fill:none;stroke:var(--warn);stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(251,191,36,.6))}
+.scan-bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.scan-bar i{display:block;width:100%;height:100%;background:var(--accent)}
+.scan .row{justify-content:flex-start;gap:16px}
+.scan .dtc{color:var(--warn);font-weight:800;font-variant-numeric:tabular-nums;min-width:3.6em}
+.scan.play .lamp{stroke:#33445f;filter:none}
+.scan.play.lit .lamp{stroke:var(--warn);filter:drop-shadow(0 0 8px rgba(251,191,36,.6));animation:lamp .9s steps(1) 1}
+@keyframes lamp{0%,40%,80%{opacity:1}20%,60%{opacity:.12}}
+.scan.play .scan-bar i{width:0}
+.scan.play.scanning .scan-bar i{width:100%;transition:width 1.5s linear}
+.scan.play.lit .scan-bar i{width:100%}
+.scan.play .row{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.scan.play .row.on{opacity:1;transform:none}
+
 /* trust */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
 .trust div{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
@@ -223,7 +258,7 @@ footer p{max-width:760px;margin:0 auto 6px}
           <span class="btn soon" role="status">Coming soon</span>
           <a class="btn ghost" href="#install">See how it works</a>
         </div>
-        <div class="hey"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span><b>"Hey Eren,</b> why is my check engine light on?<b>"</b></span></div>
+        <div class="hey"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span><b>"Hey Eren,</b> <span class="ask">why is my check engine light on?<b>"</b></span></span></div>
         <p class="note">Planned for Android. Works with most cars built since 1996 that have a standard OBD2 port.</p>
       </div>
 
@@ -345,7 +380,7 @@ footer p{max-width:760px;margin:0 auto 6px}
         </ul>
       </div>
       <div class="rv">
-        <div class="panel" aria-label="Example conversation with Eren">
+        <div class="panel chat" aria-label="Example conversation with Eren">
           <div class="bubble me">Hey Eren, why does the truck shake at idle?</div>
           <div class="bubble eren"><b>Eren:</b> Let me look at the whole drive. Cylinder 5 is stumbling, and the left bank is running richer than the right. Cheapest check first: swap that coil with a neighbor and see if the stumble follows it.</div>
           <div class="bubble me">And if it doesn't?</div>
@@ -455,6 +490,17 @@ footer p{max-width:760px;margin:0 auto 6px}
     <div class="wrap">
       <img src="assets/eren-logo.png" alt="ERENOBD logo">
       <h2>Your check-engine light, <span class="grad">explained.</span></h2>
+      <div class="panel scan" aria-label="Example of trouble codes explained">
+        <div class="scan-head">
+          <svg class="lamp" viewBox="0 0 48 32" aria-hidden="true"><path d="M13 8h7V5h-4V2h13v3h-4v3h7l4 5h4v-4h5v17h-5v-4h-4v6H20l-6-6h-5v5H4V11h5v5h4z"/></svg>
+          <div><b>Check engine</b><span class="scan-status">3 codes found</span></div>
+        </div>
+        <div class="scan-bar" aria-hidden="true"><i></i></div>
+        <div class="row"><span class="dtc">P0305</span><div>Cylinder 5 is misfiring<small>Cheapest check first: swap its coil with a neighbor.</small></div></div>
+        <div class="row"><span class="dtc">P0442</span><div>A small leak in the fuel vapor system<small>Often the gas cap. Check that first.</small></div></div>
+        <div class="row"><span class="dtc">P0420</span><div>The catalytic converter looks weak<small>A sensor can cause this too. Test before buying either.</small></div></div>
+      </div>
+      <p class="example-note">Illustrative example.</p>
       <p class="sub">ERENobd is coming soon. Check back for the launch.</p>
       <div class="btns"><span class="btn soon" role="status">Coming soon</span></div>
     </div>
@@ -503,6 +549,97 @@ window.addEventListener('hashchange',openFromHash);openFromHash();
   addEventListener('scroll',scrolled,{passive:true});
   addEventListener('resize',scrolled,{passive:true});
   scrolled();
+})();
+
+// The "Hey Eren" line, the example conversation and the code scan play out. With reduced motion they are simply shown.
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  function wait(ms){return new Promise(function(done){setTimeout(done,ms);});}
+  function onceSeen(el,run){
+    var seen=new IntersectionObserver(function(hits){
+      if(hits.some(function(h){return h.isIntersecting;})){seen.disconnect();run();}
+    },{threshold:.45});
+    seen.observe(el);
+  }
+
+  // The questions take turns, a word at a time, with the sound bars up while one is being "said".
+  var ask=document.querySelector('.ask');
+  if(ask){
+    var pill=ask.closest('.hey');
+    var lines=['why is my check engine light on?','how are my fuel trims looking?','keep an eye on my coolant temp.','what maintenance is due?'].map(function(text,i){
+      var line=document.createElement('span');
+      line.className='q';
+      if(i)line.setAttribute('aria-hidden','true');
+      text.split(' ').forEach(function(word,j){
+        var part=document.createElement('span');
+        part.textContent=(j?' ':'')+word;
+        line.appendChild(part);
+      });
+      var quote=document.createElement('b');
+      quote.textContent='"';
+      line.appendChild(quote);
+      return line;
+    });
+    ask.textContent='';
+    ask.classList.add('play');
+    lines.forEach(function(line){ask.appendChild(line);});
+    (async function(){
+      for(var i=0;;i++){
+        var line=lines[i%lines.length];
+        lines.forEach(function(other){
+          other.classList.toggle('on',other===line);
+          Array.from(other.children).forEach(function(part){part.classList.remove('on');});
+        });
+        pill.classList.remove('quiet');
+        var parts=Array.from(line.children);
+        for(var j=0;j<parts.length;j++){parts[j].classList.add('on');await wait(j<parts.length-2?230:0);}
+        await wait(400);
+        pill.classList.add('quiet');
+        await wait(2400);
+      }
+    })();
+  }
+
+  // Each question appears, then dots, then Eren's answer.
+  var chat=document.querySelector('.chat');
+  if(chat){
+    chat.classList.add('play');
+    onceSeen(chat,async function(){
+      var bubbles=chat.querySelectorAll('.bubble');
+      for(var i=0;i<bubbles.length;i++){
+        var bubble=bubbles[i];
+        if(bubble.classList.contains('eren')&&!bubble.querySelector('.typing')){
+          var dots=document.createElement('div');
+          dots.className='bubble eren pending on';
+          dots.setAttribute('aria-hidden','true');
+          dots.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+          dots.style.top=bubble.offsetTop+'px';
+          chat.appendChild(dots);
+          await wait(1300);
+          dots.remove();
+        }else await wait(i?1300:200);
+        bubble.classList.add('on');
+      }
+    });
+  }
+
+  // The bar fills, the engine light blinks on, then the codes come in one at a time.
+  var scan=document.querySelector('.scan');
+  if(scan){
+    var note=scan.querySelector('.scan-status'),result=note.textContent;
+    scan.classList.add('play');
+    note.textContent='Reading your car\u2026';
+    onceSeen(scan,async function(){
+      scan.classList.add('scanning');
+      await wait(1600);
+      scan.classList.remove('scanning');
+      scan.classList.add('lit');
+      note.textContent=result;
+      await wait(800);
+      var rows=scan.querySelectorAll('.row');
+      for(var i=0;i<rows.length;i++){rows[i].classList.add('on');await wait(650);}
+    });
+  }
 })();
 </script>
 
