@@ -67,6 +67,9 @@ p{margin:0}
 .stage{position:relative;height:620px;perspective:1300px;--mx:0;--my:0;--sc:0;--drift:80px}
 .device{position:absolute;width:260px;background:#0d1524;border:1px solid #2b4268;border-radius:38px;padding:9px;box-shadow:calc(var(--turn) * -.55px) 0 0 #24395e,0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(0,229,255,.14)}
 .device img{display:block;width:100%;height:auto;border-radius:30px}
+/* live readings drawn over the screenshots, in the app's own typeface (see assets/live-phones.js) */
+@font-face{font-family:'Roboto Flex';src:url(assets/fonts/roboto-flex.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+.device .live{position:absolute;left:9px;top:9px;width:calc(100% - 18px);height:auto;border-radius:30px;font-family:'Roboto Flex',Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
 .device::after{content:"";position:absolute;inset:9px;border-radius:30px;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.09) 49%,transparent 66%) no-repeat;background-size:250% 100%;background-position:calc(50% - var(--mx) * 70% - var(--sc) * 60%) 0}
 .device.a{right:6%;top:0;z-index:2;animation:float 7s ease-in-out infinite;--turn:calc(-13 + var(--mx) * 15 + var(--sc) * 20);
   transform:translate3d(calc(var(--mx) * 22px),calc(var(--my) * 16px - var(--sc) * var(--drift)),40px) rotateX(calc(var(--my) * -9deg)) rotateY(calc(var(--turn) * 1deg)) rotate(5deg)}
@@ -642,6 +645,7 @@ window.addEventListener('hashchange',openFromHash);openFromHash();
   }
 })();
 </script>
+<script src="assets/live-phones.js" defer></script>
 
 <footer>
   <div class="wrap">
