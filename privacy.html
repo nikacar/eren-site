@@ -37,7 +37,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <div class="wrap">
     <a class="back" href="./">&larr; Back to EREN<span class="obd">OBD</span></a>
     <h1>Privacy policy</h1>
-    <p class="lead">Effective December 1, 2026, updated December 23, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
+    <p class="lead">Effective December 1, 2026, updated December 25, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
   </div>
 </header>
 
@@ -65,6 +65,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <li>Your maintenance logbook entries, service records and photos you attach.</li>
   <li>Your vehicle details, including the VIN, and your settings.</li>
   <li>Your record of agreeing to the Terms of Use (version, time and app build).</li>
+  <li>Troubleshooting logs the app keeps about connections and voice sessions, such as timings, errors and signal strength.</li>
 </ul>
 
 <h3>1.2 What leaves your phone</h3>
@@ -80,7 +81,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <tr><td><strong>Vehicle signal definitions</strong></td><td>Requests that name your vehicle&rsquo;s make, model and year, and your IP address</td><td>GitHub (the OBDb project)</td><td>To download the readings your vehicle supports</td></tr>
   <tr><td><strong>Street names</strong> (if you allow location)</td><td>Your coordinates</td><td>Your phone&rsquo;s location lookup service (usually Google)</td><td>To show the road you are on</td></tr>
   <tr><td><strong>Sharing with the developer</strong> (optional, off unless you choose it)</td><td>The items listed under &ldquo;What sharing with the developer sends&rdquo; below. <strong>Never your full VIN, name or email.</strong></td><td>The developer, stored in Google Firebase Storage</td><td>To fix bugs and improve support for more vehicles</td></tr>
-  <tr><td><strong>Feedback you email</strong> (only if you send it)</td><td>Your email address and message. The app&rsquo;s feedback button fills in your phone model, Android and app versions, vehicle and platform code, <strong>not your full VIN</strong>. You can delete any of it before sending.</td><td>The developer, through your email provider</td><td>To answer you and fix problems</td></tr>
+  <tr><td><strong>Feedback you email</strong> (only if you send it)</td><td>Your email address and message. The app&rsquo;s &ldquo;Feedback + Support&rdquo; button fills in your phone model, Android and app versions, vehicle, platform code and data ID, <strong>not your full VIN</strong>. You can delete any of it before sending.</td><td>The developer, through your email provider</td><td>To answer you and fix problems</td></tr>
 </table>
 </div>
 
@@ -94,6 +95,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <li>A report when a reading looks wrong.</li>
   <li>Your vehicle&rsquo;s year, make and model, and a platform code (the first 8 characters of the VIN and the model-year character, with no plant or serial digits).</li>
   <li>Your phone model, Android version and the app version.</li>
+  <li>A random data ID the app makes for your install, so your shared files can be found and deleted if you ask. It is not tied to your name, phone number or VIN.</li>
 </ul>
 <p><strong>No full VIN is shared this way.</strong> Before anything is sent, the app removes the adapter&rsquo;s replies to VIN requests from the log and cuts any VIN it finds to the platform code (for example <code>JTDKN3DU*C*******</code>). The platform code says which kind of vehicle it is, not which one.</p>
 <p><strong>Google&rsquo;s use of your data.</strong> Eren runs on Google&rsquo;s Gemini API. During the beta it uses the unpaid tier, and Google may use what is sent to improve its products, and people at Google may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Do not tell Eren anything, or attach anything, that you would not want Google to receive.</p>
@@ -134,7 +136,7 @@ footer p{max-width:760px;margin:0 auto 6px}
 <ul>
   <li><strong>Developer sharing:</strong> it is off unless you ticked the box when you agreed to the Terms of Use. Change it any time with &ldquo;Share anonymized data with dev&rdquo; in the side menu.</li>
   <li><strong>Sign out of Google:</strong> tap your email in the side menu. You can also remove the app's access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  <li><strong>Delete your data:</strong> uninstall the app, or clear its storage in your phone settings. To have data you shared with the developer deleted, email <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a> and include your phone model and the approximate date, since we cannot identify you by name.</li>
+  <li><strong>Delete your data:</strong> uninstall the app, or clear its storage in your phone settings. To have data you shared with the developer deleted, tap &ldquo;Feedback + Support&rdquo; in the side menu and send the email with the data ID left in, or email <a href="mailto:kpekoz@gmail.com">kpekoz@gmail.com</a> and quote that ID. We cannot identify you by name. If you no longer have the ID, for example after uninstalling, include your phone model, vehicle and the approximate dates.</li>
   <li><strong>Turn off voice:</strong> do not grant the microphone permission, or turn voice mode off.</li>
   <li><strong>Withdraw your agreement:</strong> stop using the app and uninstall it.</li>
 </ul>
