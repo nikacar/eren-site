@@ -267,7 +267,7 @@ footer p{max-width:760px;margin:0 auto 6px}
 
       <div class="stage" aria-label="ERENOBD app screenshots">
         <div class="device b"><img alt="ERENOBD Overview with the car, fault codes and live readings (demo mode)" src="assets/eren-live-data.jpg?v=2" loading="lazy"></div>
-        <div class="device a"><img alt="ERENOBD Cockpit with speed, RPM, coolant, fuel trim and volts (demo mode)" src="assets/eren-drive-mode.jpg?v=4"></div>
+        <div class="device a"><img alt="ERENOBD Gauges screen with speed, RPM, coolant, fuel trim and volts (demo mode)" src="assets/eren-drive-mode.jpg?v=4"></div>
       </div>
     </div>
   </div>
@@ -302,7 +302,41 @@ footer p{max-width:760px;margin:0 auto 6px}
       <h2 class="rv">This is a beta. <span class="grad">Your feedback means a lot to me.</span></h2>
       <div class="story rv">
         <p>Some things will be rough, and some will be flat wrong. When you find one, <a href="mailto:kpekoz@gmail.com">email me</a>. I read it.</p>
-        <p>You can also let your copy of Eren send me diagnostic data. That&rsquo;s <b>off unless you turn it on</b>, and you can turn it off again any time in the side menu. Here&rsquo;s exactly what I get if you do. It&rsquo;s how I make Eren work on cars I don&rsquo;t own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRIVACY ================= -->
+  <section id="privacy" class="alt">
+    <div class="wrap">
+      <h2 class="rv">Your privacy <span class="grad">is important.</span></h2>
+      <div class="story rv">
+        <p>You&rsquo;re letting an app into your car and, if you want, listening to your voice. You should know exactly what it does with both. Here it is in plain words.</p>
+        <p>No ads. No analytics. I don&rsquo;t sell your data.</p>
+      </div>
+
+      <h3 class="rv" style="text-align:center;margin-top:44px;font-size:1.5rem">Ride-Along Learning <span class="grad">(experimental)</span></h3>
+      <div class="story rv">
+        <p>Your car knows more than the standard readings show: things like transmission or cylinder head temperatures, which each maker tucks away in its own place. With Ride-Along Learning on, EREN<span class="obd">OBD</span> quietly asks your engine and transmission computers for more of them while you drive, a few at a time, over many drives.</p>
+      </div>
+      <div class="trust">
+        <div class="rv"><h3>Off until you say so</h3><p>It runs only if you switch on &ldquo;Ride-Along Learning&rdquo; in the side menu, and you can switch it off any time.</p></div>
+        <div class="rv"><h3>It only asks</h3><p>Every request is a request to read. EREN<span class="obd">OBD</span> never clears codes, changes settings or controls anything.</p></div>
+        <div class="rv"><h3>Unproven until proven</h3><p>A new reading is marked unconfirmed. It&rsquo;s confirmed only after it agrees with a reading EREN<span class="obd">OBD</span> already trusts on three separate drives. Some never can be, and stay marked that way.</p></div>
+      </div>
+      <div class="story rv">
+        <p>What it learns about your car is kept on your phone. If you&rsquo;ve also chosen to share diagnostic data with me, the readings your car answered can be part of what I get.</p>
+      </div>
+
+      <h3 class="rv" style="text-align:center;margin-top:44px;font-size:1.5rem">Talking to Eren</h3>
+      <div class="story rv">
+        <p>What you say or type to her, along with the car data she needs to answer, goes to Google, which runs the AI. That can include your logbook, drive history or the street you&rsquo;re on when your question calls for it. The beta uses Google&rsquo;s free tier, so Google may use what&rsquo;s sent to improve its products, and people there may review it. <b>Don&rsquo;t tell Eren anything you&rsquo;d want kept private.</b></p>
+        <p>Voice mode sends your microphone to Google while it&rsquo;s on. It can also switch on by itself when you open the app with no car connected, if you&rsquo;ve allowed the microphone, so she can offer to connect.</p>
+      </div>
+
+      <h3 class="rv" style="text-align:center;margin-top:44px;font-size:1.5rem">Sharing with me</h3>
+      <div class="story rv">
+        <p>This is separate from talking to Eren, and it&rsquo;s <b>off unless you turn it on</b>. It&rsquo;s how I make Eren work on cars I don&rsquo;t own. Shared files are deleted within 12 months, or sooner if you ask: tap <b>Feedback + Support</b> and leave your data ID in the email.</p>
       </div>
       <div class="share">
         <div class="panel rv">
@@ -326,9 +360,11 @@ footer p{max-width:760px;margin:0 auto 6px}
           </ul>
         </div>
       </div>
+
+      <h3 class="rv" style="text-align:center;margin-top:44px;font-size:1.5rem">Other places data goes</h3>
       <div class="story rv">
-        <p>One more thing you should know. Sharing with me is separate from talking to Eren. What you say or type to her, along with the car data she needs to answer, goes to Google, which runs the AI. The beta uses Google&rsquo;s free tier, and Google may use what&rsquo;s sent there to improve its products. So don&rsquo;t tell Eren anything you&rsquo;d want kept private.</p>
-        <p>The full details are in the <a href="privacy.html">privacy policy</a>.</p>
+        <p>To look up your car and its known problems, the app asks the U.S. traffic safety agency (NHTSA) using your make, model and year, or only the first part of your VIN. It downloads lists of readings from GitHub for your kind of car. Street names come from your phone&rsquo;s location service. If you sign in with Google, your records are backed up to your own Drive.</p>
+        <p>Every detail is in the <a href="privacy.html">privacy policy</a>.</p>
       </div>
     </div>
   </section>
@@ -447,6 +483,7 @@ footer p{max-width:760px;margin:0 auto 6px}
         <div class="rv"><h3>Never a safety guarantee</h3><p>EREN<span class="obd">OBD</span> reads your car's computers. She can't see brakes, tires or steering, and she won't tell you a car is "safe." For anything safety-related, you need a qualified mechanic.</p></div>
         <div class="rv"><h3>You're in control</h3><p>Select any data stream you want to track, or ask her to suggest the best ones for your diagnostics. EREN<span class="obd">OBD</span> explains and suggests, and she never makes the call for you.</p></div>
       </div>
+      <p class="rv" style="max-width:720px;margin:40px auto 0;padding:18px 22px;border:1px solid var(--line);border-left:4px solid #ffd166;border-radius:14px;text-align:center"><b>Never hold your phone or look at it while driving, and obey all local laws of the road.</b> Stop somewhere safe if you want to look deeper into your data, or just ask Eren.</p>
     </div>
   </section>
 
