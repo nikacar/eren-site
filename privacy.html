@@ -37,7 +37,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <div class="wrap">
     <a class="back" href="./">&larr; Back to EREN<span class="obd">OBD</span></a>
     <h1>Privacy policy</h1>
-    <p class="lead">Effective December 1, 2026, updated December 26, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
+    <p class="lead">Effective December 1, 2026, updated December 30, 2026. This explains what EREN<span class="obd">OBD</span> collects, where it goes, and the choices you have.</p>
   </div>
 </header>
 
@@ -76,7 +76,7 @@ footer p{max-width:760px;margin:0 auto 6px}
 <div class="scroll">
 <table>
   <tr><th>Feature</th><th>What is sent</th><th>To whom</th><th>Why</th></tr>
-  <tr><td><strong>Eren, the assistant</strong></td><td>Your voice (while voice mode is on), your typed messages, your vehicle&rsquo;s readings and fault codes, vehicle details, and, when relevant to your question, logbook entries, drive history and your current street name or address</td><td>Google (Gemini API), passing through a small server we run on Google Cloud for typed questions and other one-off requests. Voice connects to Google directly.</td><td>To produce Eren&rsquo;s answers, spoken alerts and vehicle pictures</td></tr>
+  <tr><td><strong>Eren, the assistant</strong></td><td>Your voice (while voice mode is on), your typed messages, your vehicle&rsquo;s readings and fault codes, vehicle details, and, when relevant to your question, logbook entries, drive history and your current street name or address</td><td>Google (Gemini API), passing through a small server we run on Google Cloud for typed questions and other one-off requests. Voice connects to Google directly, except in some test versions, where it passes through our server to Google Cloud (see below).</td><td>To produce Eren&rsquo;s answers, spoken alerts and vehicle pictures</td></tr>
   <tr><td><strong>Files you choose to share</strong> (optional)</td><td>Photos and documents you attach to a chat or import as service history. They may include your VIN, name or address.</td><td>Google (Gemini API), through our server</td><td>To answer your question, or to fill in your logbook</td></tr>
   <tr><td><strong>Proof the request comes from the app</strong></td><td>A check by Google Play Integrity and Firebase App Check about your device and app install, and your IP address</td><td>Google</td><td>To keep other people from using our server</td></tr>
   <tr><td><strong>Google sign-in</strong> (optional)</td><td>Your Google account email and name; files the app creates in your own Google Drive and Sheets, including your logbook, drive history, maintenance schedules and receipt photos</td><td>Google</td><td>To back up your records to your own Drive and Sheets, and to bring your logbook to a second phone</td></tr>
@@ -89,7 +89,8 @@ footer p{max-width:760px;margin:0 auto 6px}
 </table>
 </div>
 
-<p><strong>Eren and your voice.</strong> Voice mode streams your microphone audio to Google while it is on. It also turns on by itself when you open the app with no car connected, so that Eren can offer to connect, if you have allowed the microphone. When it is asleep and listening only for &ldquo;Hey Eren&rdquo;, the phrase is spotted by Android&rsquo;s speech recognizer. It works on your phone where your phone supports that; otherwise your phone&rsquo;s speech service may process the audio on its own servers. No audio is sent to Gemini until you wake it.</p>
+<p><strong>Eren and your voice.</strong> Voice mode streams your microphone audio to Google while it is on. It also turns on by itself when you open the app with no car connected, so that Eren can offer to connect, if you have allowed the microphone. When it is asleep and listening only for &ldquo;Hey Eren&rdquo;, the phrase is spotted by Android&rsquo;s speech recognizer. It works on your phone where your phone supports that; otherwise your phone&rsquo;s speech service may process the audio on its own servers. No audio is sent to Gemini until you wake it. While Eren is talking, the same speech recognizer listens so that you can interrupt her, and words it takes to be yours are sent to Eren as text.</p>
+<p><strong>Voice through our server (some test versions).</strong> Your voice, messages and vehicle readings pass through a server we run on Google Cloud on the way to Google Cloud&rsquo;s Vertex AI. To check who is using it, the app sends it your Google sign-in. The server does not save what is said. For each session it records a scrambled ID made from your Google account, when it happened, how long it lasted, how much was processed, its estimated cost and why it ended. Like any web server, it also logs your IP address. These records are kept for 30 days.</p>
 <p><strong>Location.</strong> If you allow location, the app uses it to show your road, speed and elevation and to record where your drives happened. A street name or address may be passed to Eren when that helps answer a question. You can refuse the permission, and most features still work.</p>
 <h3>What sharing with the developer sends</h3>
 <p>Only if you turn it on. It is sent automatically, for example when a connection to your vehicle ends.</p>
@@ -102,7 +103,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <li>A random data ID the app makes for your install, so your shared files can be found and deleted if you ask. It is not tied to your name, phone number or VIN.</li>
 </ul>
 <p><strong>No full VIN is shared this way.</strong> Before anything is sent, the app removes the adapter&rsquo;s replies to VIN requests from the log and cuts any VIN it finds to the platform code (for example <code>JTDKN3DU*C*******</code>). The platform code says which kind of vehicle it is, not which one.</p>
-<p><strong>Google&rsquo;s use of your data.</strong> Eren runs on Google&rsquo;s Gemini API. During the beta it uses the unpaid tier, and Google may use what is sent to improve its products, and people at Google may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Do not tell Eren anything, or attach anything, that you would not want Google to receive.</p>
+<p><strong>Google&rsquo;s use of your data.</strong> Eren runs on Google&rsquo;s Gemini API. During the beta it uses the unpaid tier, and Google may use what is sent to improve its products, and people at Google may review it. See <a href="https://ai.google.dev/gemini-api/terms">ai.google.dev/gemini-api/terms</a>. Where a test version uses Vertex AI instead, Google handles what is sent under its Google Cloud terms. Do not tell Eren anything, or attach anything, that you would not want Google to receive.</p>
 
 <h3>1.3 What we do not do</h3>
 <ul>
@@ -134,6 +135,7 @@ footer p{max-width:760px;margin:0 auto 6px}
   <li><strong>In your Google Drive and Sheets:</strong> until you delete the files yourself.</li>
   <li><strong>With Google (Gemini):</strong> under Google's own terms.</li>
   <li><strong>Shared with the developer:</strong> up to 12 months, then deleted.</li>
+  <li><strong>Our voice server&rsquo;s session records</strong> (some test versions): 30 days.</li>
 </ul>
 
 <h2>4. Your choices</h2>
